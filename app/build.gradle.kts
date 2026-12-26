@@ -10,8 +10,8 @@ android {
         applicationId = "com.sergiocant9708.granjaedit"
         minSdk = 30
         targetSdk = 35
-        versionCode = 6
-        versionName = "0.5.1"
+        versionCode = 7
+        versionName = "0.6.0"
     }
     // La llave viene de los secretos de GitHub; no se guarda en el repositorio.
     val llave = System.getenv("SIGNING_STORE")

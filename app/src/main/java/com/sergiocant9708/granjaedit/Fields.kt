@@ -14,7 +14,15 @@ data class Values(
     val items: List<Item> = emptyList(),
     val looks: Map<String, String> = emptyMap(),
     val colors: Map<String, String> = emptyMap(),
-    val unlocked: Set<String> = emptySet()
+    val unlocked: Set<String> = emptySet(),
+    val extras: Map<String, String> = emptyMap()
+)
+
+val EXTRAS = listOf(
+    Triple("clubCoins", "Monedas del casino", 0..9_999_999),
+    Triple("qiGems", "Gemas Qi", 0..99_999),
+    Triple("trashCanLevel", "Nivel del basurero", 0..4),
+    Triple("maxItems", "Espacios de la mochila", 12..36)
 )
 
 /** En el orden en que el juego guarda la experiencia. */
@@ -49,7 +57,8 @@ fun readValues(s: SaveFile) = Values(
     items = s.items().mapIndexed { i, e -> readItem(i, e) },
     looks = LOOKS.mapNotNull { look -> s.get("player/${look.first}")?.let { look.first to it } }.toMap(),
     colors = COLORS.associate { it.first to readColor(s, it.first) }.filterValues { it.isNotEmpty() },
-    unlocked = readUnlocked(s)
+    unlocked = readUnlocked(s),
+    extras = EXTRAS.mapNotNull { x -> s.get("player/${x.first}")?.let { x.first to it } }.toMap()
 )
 
 fun weatherOptions(current: String) = if (current.toIntOrNull() != null) WEATHER_NUMBERS else WEATHER_NAMES
@@ -83,6 +92,16 @@ fun changes(old: Values, new: Values): Map<String, String> {
         out["luck"] = n.toString()
     }
     if (old.weather != new.weather) out["weather"] = new.weather
+    for ((key, label, range) in EXTRAS) {
+        val value = new.extras[key] ?: continue
+        number(old.extras.getValue(key), value, range, label, "extra:$key")
+    }
+    out["extra:maxItems"]?.let {
+        val size = it.toInt()
+        require(size in listOf(12, 24, 36) && size > old.extras.getValue("maxItems").toInt()) {
+            "La mochila solo se puede ampliar, a 24 o 36"
+        }
+    }
     for ((key, label, range) in LOOKS) {
         val value = new.looks[key] ?: continue
         number(old.looks.getValue(key), value, range, label, "look:$key")
@@ -111,6 +130,16 @@ fun apply(s: SaveFile, changes: Map<String, String>) {
         require(s.set(path, value) || s.root != "SaveGame") { "Este guardado no tiene el dato «$path»" }
     }
     for ((key, value) in changes) when (key.substringBefore(':')) {
+        "extra" -> if (s.root == "SaveGame") {
+            val name = key.substringAfter(':')
+            must("player/$name", value)
+            if (name == "maxItems") {
+                val missing = value.toInt() - s.items().size
+                if (missing > 0) require(s.append("items", "<Item xsi:nil=\"true\" />".repeat(missing))) {
+                    "No encontré la mochila"
+                }
+            }
+        }
         "look" -> if (s.root == "SaveGame") must("player/${key.substringAfter(':')}", value)
         "color" -> if (s.root == "SaveGame") writeColor(s, key.substringAfter(':'), value)
         "unlock" -> if (s.root == "SaveGame") unlock(s, value)

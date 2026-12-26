@@ -347,6 +347,9 @@ private fun Editor(loaded: Loaded, busy: Boolean, onBack: () -> Unit, onSave: (V
     2 -> {
         if (v.hearts.isEmpty()) Text("Todavía no conoces a nadie en esta partida.")
         else Text("Solo aparecen quienes ya conociste. Sin ramo, los solteros topan en 8; tu pareja, en 14.")
+        if (v.hearts.isNotEmpty()) Button(onClick = {
+            v = v.copy(hearts = v.hearts.mapValues { maxOf(it.value.toIntOrNull() ?: 0, 10).toString() })
+        }) { Text("Poner 10 corazones a todos") }
         for ((name, hearts) in v.hearts) Field("$name (corazones)", hearts) { v = v.copy(hearts = v.hearts + (name to it)) }
     }
     3 -> {
@@ -383,6 +386,11 @@ private fun Editor(loaded: Loaded, busy: Boolean, onBack: () -> Unit, onSave: (V
     else -> {
     Text("Dinero", style = MaterialTheme.typography.titleLarge)
     Field("Monedas de oro", v.money) { v = v.copy(money = it) }
+
+    for ((key, label, range) in EXTRAS) v.extras[key]?.let { value ->
+        val hint = if (key == "maxItems") "12, 24 o 36" else "${range.first} a ${range.last}"
+        Field("$label ($hint)", value) { v = v.copy(extras = v.extras + (key to it)) }
+    }
 
     Text("Salud y energía", style = MaterialTheme.typography.titleLarge)
     Field("Salud", v.health) { v = v.copy(health = it) }
