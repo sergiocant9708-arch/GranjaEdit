@@ -158,7 +158,7 @@ fun apply(s: SaveFile, changes: Map<String, String>) {
             if (id.isEmpty()) s.setItem(slot, editItem(element, stack, quality))
             else {
                 require(readItem(slot, element).empty) { "La casilla ${slot + 1} ya no está vacía" }
-                s.setItem(slot, newItem(RESOURCES.first { it.id == id.toInt() }, stack, quality))
+                s.setItem(slot, newItem(requireNotNull(Catalog.find(id)) { "Objeto desconocido" }, stack, quality))
             }
         }
         "money", "health", "maxHealth", "stamina", "maxStamina" -> must(player + key, value)

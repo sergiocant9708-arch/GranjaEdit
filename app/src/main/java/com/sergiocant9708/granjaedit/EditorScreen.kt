@@ -6,6 +6,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -177,7 +180,7 @@ private fun Status(loaded: Loaded, v: Values, time: Int?, set: (Values) -> Unit,
 }
 
 private fun icon(item: Item) = when {
-    item.add != null -> "📦"
+    item.add != null -> kindIcon(item.add.substringBefore(':'))
     item.name.endsWith("Axe") && !item.name.endsWith("Pickaxe") -> "🪓"
     item.name.endsWith("Pickaxe") -> "⛏️"
     item.name.endsWith("Hoe") -> "🌱"
@@ -186,7 +189,11 @@ private fun icon(item: Item) = when {
     else -> "📦"
 }
 
-private fun display(item: Item) = RESOURCES.firstOrNull { it.name == item.name }?.label ?: item.name
+private fun display(item: Item) = item.name
+
+private fun kindIcon(kind: String) = when (kind) {
+    "W" -> "🗡️"; "S" -> "🏹"; "H" -> "🎩"; "B" -> "👢"; "R" -> "💍"; "C" -> "🏭"; else -> "📦"
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -206,7 +213,7 @@ private fun Backpack(items: List<Item>, onChange: (Item) -> Unit) {
                         Text(if (empty) "+" else icon(item), fontSize = 22.sp)
                         if (!empty) {
                             Text(display(item), maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 11.sp)
-                            if (item.stackable || item.add != null) Text("x${item.stack}", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            if (item.stackable) Text("x${item.stack}", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -217,32 +224,63 @@ private fun Backpack(items: List<Item>, onChange: (Item) -> Unit) {
     val item = items.firstOrNull { it.slot == open } ?: return
     ModalBottomSheet(onDismissRequest = { open = null }) {
         Column(
-            Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
+            (if (item.empty && item.add == null) Modifier else Modifier.verticalScroll(rememberScrollState())).padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             when {
                 item.empty && item.add == null -> {
                     Text("Agregar a la casilla ${item.slot + 1}", style = MaterialTheme.typography.titleLarge)
-                    for (r in RESOURCES) OutlinedButton(
-                        onClick = { onChange(item.copy(add = r.id, name = r.label, stack = "1")) },
-                        modifier = Modifier.fillMaxWidth()
-                    ) { Text(r.label) }
+                    CatalogPicker { e ->
+                        onChange(item.copy(add = e.key, name = e.name, stack = "1", stackable = e.stackable))
+                        if (!e.stackable) open = null
+                    }
                 }
-                item.stackable || item.add != null -> {
+                item.stackable -> {
                     Text(display(item), style = MaterialTheme.typography.titleLarge)
                     Field("Cantidad (1 a 999)", item.stack) { onChange(item.copy(stack = it)) }
                     Choices(listOf("1" to "1", "99" to "99", "999" to "999"), item.stack) { onChange(item.copy(stack = it)) }
                     Text("Calidad")
                     Choices(QUALITIES, item.quality) { onChange(item.copy(quality = it)) }
                     if (item.add != null) TextButton(onClick = {
-                        onChange(item.copy(add = null, name = "", stack = "1", quality = "0"))
+                        onChange(item.copy(add = null, name = "", stack = "1", quality = "0", stackable = false))
                     }) { Text("No agregar") }
                     Button(onClick = { open = null }, modifier = Modifier.fillMaxWidth()) { Text("Listo") }
                 }
                 else -> {
                     Text(item.name, style = MaterialTheme.typography.titleLarge)
-                    Text("Las herramientas y armas no se editan.")
+                    if (item.add == null) Text("Las herramientas, armas y prendas que ya tienes no se editan.")
+                    else {
+                        TextButton(onClick = { onChange(item.copy(add = null, name = "")) }) { Text("No agregar") }
+                        Button(onClick = { open = null }, modifier = Modifier.fillMaxWidth()) { Text("Listo") }
+                    }
                 }
+            }
+        }
+    }
+}
+
+/** Todo el catálogo, por secciones y con buscador. */
+@Composable
+private fun CatalogPicker(onPick: (CatalogItem) -> Unit) {
+    var search by remember { mutableStateOf("") }
+    var section by remember { mutableStateOf("Armas") }
+    val sections = remember { Catalog.entries.map { it.section }.distinct() }
+    OutlinedTextField(
+        search, { search = it }, label = { Text("Buscar en todo (nombre en inglés)") },
+        singleLine = true, modifier = Modifier.fillMaxWidth()
+    )
+    if (search.isBlank()) LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(sections) { name -> FilterChip(selected = name == section, onClick = { section = name }, label = { Text(name) }) }
+    }
+    val shown = remember(search, section) {
+        if (search.isBlank()) Catalog.entries.filter { it.section == section }
+        else Catalog.entries.filter { it.name.contains(search.trim(), ignoreCase = true) }
+    }
+    Text("${shown.size} objetos", style = MaterialTheme.typography.bodySmall)
+    LazyColumn(Modifier.fillMaxWidth().height(380.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        items(shown) { e ->
+            OutlinedButton(onClick = { onPick(e) }, modifier = Modifier.fillMaxWidth()) {
+                Text("${kindIcon(e.kind)}  ${e.name}", Modifier.fillMaxWidth())
             }
         }
     }

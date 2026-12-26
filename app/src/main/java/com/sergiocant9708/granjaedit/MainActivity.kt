@@ -29,6 +29,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         IadbManager.start()
+        Catalog.load(assets.open("catalogo.tsv").bufferedReader().use { it.readText() })
         setContent {
             GranjaTheme {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { App(resumes) }

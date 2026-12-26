@@ -1,0 +1,837 @@
+Armas	W	0	Rusty Sword	-98	50	-300	Basic	3;2;5;0;0;1;0.02;3
+Armas	W	12	Wooden Blade	-98	50	-300	Basic	3;3;7;0;0;1;0.02;3
+Armas	W	11	Steel Smallsword	-98	50	-300	Basic	3;4;8;2;0;1;0.02;3
+Armas	W	43	Pirate's Sword	-98	100	-300	Basic	3;8;14;2;0;1;0.02;3
+Armas	W	1	Silver Saber	-98	100	-300	Basic	3;8;15;0;1;1;0.02;3
+Armas	W	44	Cutlass	-98	150	-300	Basic	3;9;17;2;0;1;0.02;3
+Armas	W	15	Forest Sword	-98	150	-300	Basic	3;8;18;2;1;1;0.02;3
+Armas	W	6	Iron Edge	-98	150	-300	Basic	3;12;25;-2;1;1;0.02;3
+Armas	W	65	Meowmere	-98	200	-300	Basic	3;20;20;4;0;1;0.02;3
+Armas	W	5	Bone Sword	-98	250	-300	Basic	3;20;30;4;0;1;0.02;3
+Armas	W	10	Claymore	-98	250	-300	Basic	3;20;32;-4;2;1;0.02;3
+Armas	W	14	Neptune's Glaive	-98	250	-300	Basic	3;18;35;-1;2;1;0.02;3
+Armas	W	7	Templar's Blade	-98	250	-300	Basic	3;22;29;0;1;1;0;3
+Armas	W	13	Insect Head	-98	200	-300	Basic	3;20;30;2;0;1;0.04;3
+Armas	W	8	Obsidian Edge	-98	300	-300	Basic	3;30;45;-1;0;1;0.02;3
+Armas	W	60	Ossified Blade	-98	300	-300	Basic	3;26;42;-2;1;1;0.02;3
+Armas	W	42	Haley's Iron	-98	300	-300	Basic	3;30;45;-1;0;1;0.02;3
+Armas	W	39	Leah's Whittler	-98	300	-300	Basic	3;30;45;-1;0;1;0.02;3
+Armas	W	3	Holy Blade	-98	350	-300	Basic	3;20;27;4;2;1;0.02;3
+Armas	W	52	Tempered Broadsword	-98	350	-300	Basic	3;29;44;-3;3;1;0.02;3
+Armas	W	48	Yeti Tooth	-98	350	-300	Basic	3;26;42;0;4;1;0.02;3
+Armas	W	50	Steel Falchion	-98	400	-300	Basic	3;28;46;4;0;1;0.02;3
+Armas	W	2	Dark Sword	-98	450	-300	Basic	3;30;45;-5;0;1;0.04;3
+Armas	W	9	Lava Katana	-98	500	-300	Basic	3;55;64;0;3;1;0.015;3
+Armas	W	57	Dragontooth Cutlass	-98	650	-300	Basic	3;75;90;0;0;1;0.02;3
+Armas	W	54	Dwarf Sword	-98	650	-300	Basic	3;65;75;2;4;1;0.02;3
+Armas	W	4	Galaxy Sword	-98	650	-300	Basic	3;60;80;4;0;1;0.02;3
+Armas	W	62	Infinity Blade	-98	850	-300	Basic	3;80;100;4;2;1;0.02;3
+Armas	W	16	Carving Knife	-98	50	-300	Basic	1;1;3;0;0;0.5;0.04;3
+Armas	W	17	Iron Dirk	-98	50	-300	Basic	1;2;4;0;0;0.5;0.03;3
+Armas	W	22	Wind Spire	-98	50	-300	Basic	1;1;5;0;0;0.5;0.02;3
+Armas	W	20	Elf Blade	-98	100	-300	Basic	1;3;5;0;0;0.5;0.04;3
+Armas	W	18	Burglar's Shank	-98	200	-300	Basic	1;7;12;0;0;0.5;0.04;3
+Armas	W	21	Crystal Dagger	-98	200	-300	Basic	1;4;10;0;0;0.5;0.03;3
+Armas	W	19	Shadow Dagger	-98	200	-300	Basic	1;10;20;0;0;0.5;0.04;3
+Armas	W	51	Broken Trident	-98	250	-300	Basic	1;15;26;0;0;0.5;0.02;3
+Armas	W	45	Wicked Kris	-98	400	-300	Basic	1;24;30;0;0;0.5;0.06;3
+Armas	W	40	Abby's Planchette	-98	200	-300	Basic	1;24;30;0;0;0.5;0.06;3
+Armas	W	35	Elliott's Pencil	-98	200	-300	Basic	1;24;30;0;0;0.5;0.06;3
+Armas	W	23	Galaxy Dagger	-98	400	-300	Basic	1;30;40;1;0;0.5;0.02;3
+Armas	W	56	Dwarf Dagger	-98	550	-300	Basic	1;32;38;1;6;0.5;0.03;3
+Armas	W	59	Dragontooth Shiv	-98	600	-300	Basic	1;40;50;0;0;0.5;0.05;3
+Armas	W	61	Iridium Needle	-98	600	-300	Basic	1;20;35;0;0;0.5;0.1;3
+Armas	W	64	Infinity Dagger	-98	800	-300	Basic	1;50;70;1;3;0.5;0.06;3
+Armas	W	31	Femur	-98	100	-300	Basic	2;6;11;2;0;1.5;0.02;3
+Armas	W	24	Wood Club	-98	100	-300	Basic	2;9;16;0;0;1.5;0.02;3
+Armas	W	27	Wood Mallet	-98	150	-300	Basic	2;15;24;2;0;1.5;0.02;3
+Armas	W	26	Lead Rod	-98	200	-300	Basic	2;18;27;-4;0;1.5;0.02;3
+Armas	W	46	Kudgel	-98	250	-300	Basic	2;27;40;-1;0;1.5;0.02;3
+Armas	W	25	Alex's Bat	-98	350	-300	Basic	2;40;55;-2;0;1.5;0.02;3
+Armas	W	37	Harvey's Mallet	-98	350	-300	Basic	2;40;55;-2;0;1.5;0.02;3
+Armas	W	36	Maru's Wrench	-98	350	-300	Basic	2;40;55;-2;0;1.5;0.02;3
+Armas	W	38	Penny's Fryer	-98	350	-300	Basic	2;40;55;-2;0;1.5;0.02;3
+Armas	W	30	Sam's Old Guitar	-98	350	-300	Basic	2;40;55;-2;0;1.5;0.02;3
+Armas	W	41	Seb's Lost Mace	-98	350	-300	Basic	2;40;55;-2;0;1.5;0.02;3
+Armas	W	28	The Slammer	-98	350	-300	Basic	2;40;55;-2;0;1.5;0.02;3
+Armas	W	29	Galaxy Hammer	-98	600	-300	Basic	2;70;90;2;0;1.5;0.02;3
+Armas	W	55	Dwarf Hammer	-98	650	-300	Basic	2;75;85;0;2;1.5;0.02;3
+Armas	W	58	Dragontooth Club	-98	700	-300	Basic	2;80;100;0;0;1.5;0.02;3
+Armas	W	63	Infinity Gavel	-98	850	-300	Basic	2;100;120;2;1;1.5;0.02;3
+Armas	S	32	Slingshot	-98	50	-300	Basic	
+Armas	S	33	Master Slingshot	-98	50	-300	Basic	
+Sombreros	H	AbigailsBow	Abigail's Bow	-95	0	-300	Basic	
+Sombreros	H	60	Arcane Hat	-95	0	-300	Basic	
+Sombreros	H	35	Archer's Cap	-95	0	-300	Basic	
+Sombreros	H	53	Beanie	-95	0	-300	Basic	
+Sombreros	H	56	Blobfish Mask	-95	0	-300	Basic	
+Sombreros	H	6	Blue Bonnet	-95	0	-300	Basic	
+Sombreros	H	BlueBow	Blue Bow	-95	0	-300	Basic	
+Sombreros	H	37	Blue Cowboy Hat	-95	0	-300	Basic	
+Sombreros	H	BlueRibbon	Blue Ribbon	-95	0	-300	Basic	
+Sombreros	H	80	Bluebird Mask	-95	0	-300	Basic	
+Sombreros	H	1	Bowler Hat	-95	0	-300	Basic	
+Sombreros	H	69	Bridal Veil	-95	0	-300	Basic	
+Sombreros	H	BucketHat	Bucket Hat	-95	0	-300	Basic	
+Sombreros	H	14	Butterfly Bow	-95	0	-300	Basic	
+Sombreros	H	32	Cat Ears	-95	0	-300	Basic	
+Sombreros	H	61	Chef Hat	-95	0	-300	Basic	
+Sombreros	H	10	Chicken Mask	-95	0	-300	Basic	
+Sombreros	H	concerned-ape-hat	ConcernedApe Hat	-95	0	-300	Basic	
+Sombreros	H	39	Cone Hat	-95	0	-300	Basic	
+Sombreros	H	20	Cool Cap	-95	0	-300	Basic	
+Sombreros	H	copper-pan-hat	Copper Pan (hat)	-95	0	-300	Basic	
+Sombreros	H	0	Cowboy Hat	-95	0	-300	Basic	
+Sombreros	H	33	Cowgal Hat	-95	0	-300	Basic	
+Sombreros	H	34	Cowpoke Hat	-95	0	-300	Basic	
+Sombreros	H	29	Daisy	-95	0	-300	Basic	
+Sombreros	H	DarkBallcap	Dark Ballcap	-95	0	-300	Basic	
+Sombreros	H	83	Dark Cowboy Hat	-95	0	-300	Basic	
+Sombreros	H	DarkVelvetBow	Dark Velvet Bow	-95	0	-300	Basic	
+Sombreros	H	12	Delicate Bow	-95	0	-300	Basic	
+Sombreros	H	81	Deluxe Cowboy Hat	-95	0	-300	Basic	
+Sombreros	H	76	Deluxe Pirate Hat	-95	0	-300	Basic	
+Sombreros	H	43	Dinosaur Hat	-95	0	-300	Basic	
+Sombreros	H	11	Earmuffs	-95	0	-300	Basic	
+Sombreros	H	64	Elegant Turban	-95	0	-300	Basic	
+Sombreros	H	41	Emily's Magic Hat	-95	0	-300	Basic	
+Sombreros	H	24	Eye Patch	-95	0	-300	Basic	
+Sombreros	H	47	Fashion Hat	-95	0	-300	Basic	
+Sombreros	H	19	Fedora	-95	0	-300	Basic	
+Sombreros	H	55	Fishing Hat	-95	0	-300	Basic	
+Sombreros	H	63	Flat Topped Hat	-95	0	-300	Basic	
+Sombreros	H	54	Floppy Beanie	-95	0	-300	Basic	
+Sombreros	H	90	Forager's Hat	-95	0	-300	Basic	
+Sombreros	H	78	Frog Hat	-95	0	-300	Basic	
+Sombreros	H	66	Garbage Hat	-95	0	-300	Basic	
+Sombreros	H	GilsHat	Gil's Hat	-95	0	-300	Basic	
+Sombreros	H	23	Gnome's Cap	-95	0	-300	Basic	
+Sombreros	H	9	Goblin Mask	-95	0	-300	Basic	
+Sombreros	H	89	Goggles	-95	0	-300	Basic	
+Sombreros	H	gold-pan-hat	Gold Pan (hat)	-95	0	-300	Basic	
+Sombreros	H	75	Golden Helmet	-95	0	-300	Basic	
+Sombreros	H	67	Golden Mask	-95	0	-300	Basic	
+Sombreros	H	18	Good Ol' Cap	-95	0	-300	Basic	
+Sombreros	H	GovernorsHat	Governor's Hat	-95	0	-300	Basic	
+Sombreros	H	72	Green Turban	-95	0	-300	Basic	
+Sombreros	H	49	Hair Bone	-95	0	-300	Basic	
+Sombreros	H	27	Hard Hat	-95	0	-300	Basic	
+Sombreros	H	15	Hunter's Cap	-95	0	-300	Basic	
+Sombreros	H	InfinityCrown	Infinity Crown	-95	0	-300	Basic	
+Sombreros	H	iridium-pan-hat	Iridium Pan (hat)	-95	0	-300	Basic	
+Sombreros	H	JesterHat	Jester Hat	-95	0	-300	Basic	
+Sombreros	H	JojaCap	Joja Cap	-95	0	-300	Basic	
+Sombreros	H	JunimoHat	Junimo Hat	-95	0	-300	Basic	
+Sombreros	H	50	Knight's Helmet	-95	0	-300	Basic	
+Sombreros	H	LaurelWreathCrown	Laurel Wreath Crown	-95	0	-300	Basic	
+Sombreros	H	LeprechuanHat	Leprechaun Hat	-95	0	-300	Basic	
+Sombreros	H	40	Living Hat	-95	0	-300	Basic	
+Sombreros	H	45	Logo Cap	-95	0	-300	Basic	
+Sombreros	H	21	Lucky Bow	-95	0	-300	Basic	
+Sombreros	H	73	Magic Cowboy Hat	-95	0	-300	Basic	
+Sombreros	H	74	Magic Turban	-95	0	-300	Basic	
+Sombreros	H	31	Mouse Ears	-95	0	-300	Basic	
+Sombreros	H	82	Mr. Qi's Hat	-95	0	-300	Basic	
+Sombreros	H	MummyMask	Mummy Mask	-95	0	-300	Basic	
+Sombreros	H	42	Mushroom Cap	-95	0	-300	Basic	
+Sombreros	H	MysteryHat	Mystery Hat	-95	0	-300	Basic	
+Sombreros	H	5	Official Cap	-95	0	-300	Basic	
+Sombreros	H	PageboyCap	Pageboy Cap	-95	0	-300	Basic	
+Sombreros	H	36	Panda Hat	-95	0	-300	Basic	
+Sombreros	H	PaperHat	Paper Hat	-95	0	-300	Basic	
+Sombreros	H	party-hat-blue	Party Hat (blue)	-95	0	-300	Basic	
+Sombreros	H	party-hat-green	Party Hat (green)	-95	0	-300	Basic	
+Sombreros	H	party-hat-red	Party Hat (red)	-95	0	-300	Basic	
+Sombreros	H	77	Pink Bow	-95	0	-300	Basic	
+Sombreros	H	62	Pirate Hat	-95	0	-300	Basic	
+Sombreros	H	7	Plum Chapeau	-95	0	-300	Basic	
+Sombreros	H	22	Polka Bow	-95	0	-300	Basic	
+Sombreros	H	68	Propeller Hat	-95	0	-300	Basic	
+Sombreros	H	48	Pumpkin Mask	-95	0	-300	Basic	
+Sombreros	H	86	Qi Mask	-95	0	-300	Basic	
+Sombreros	H	RaccoonHat	Raccoon Hat	-95	0	-300	Basic	
+Sombreros	H	84	Radioactive Goggles	-95	0	-300	Basic	
+Sombreros	H	38	Red Cowboy Hat	-95	0	-300	Basic	
+Sombreros	H	RedFez	Red Fez	-95	0	-300	Basic	
+Sombreros	H	17	Sailor's Cap	-95	0	-300	Basic	
+Sombreros	H	25	Santa Hat	-95	0	-300	Basic	
+Sombreros	H	8	Skeleton Mask	-95	0	-300	Basic	
+Sombreros	H	79	Small Cap	-95	0	-300	Basic	
+Sombreros	H	3	Sombrero	-95	0	-300	Basic	
+Sombreros	H	28	Sou'wester	-95	0	-300	Basic	
+Sombreros	H	SpaceHelmet	Space Helmet	-95	0	-300	Basic	
+Sombreros	H	SportsCap	Sports Cap	-95	0	-300	Basic	
+Sombreros	H	52	Spotted Headscarf	-95	0	-300	Basic	
+Sombreros	H	SquidHat	Squid Hat	-95	0	-300	Basic	
+Sombreros	H	51	Squire's Helmet	-95	0	-300	Basic	
+Sombreros	H	87	Star Helmet	-95	0	-300	Basic	
+Sombreros	H	steel-pan-hat	Steel Pan (hat)	-95	0	-300	Basic	
+Sombreros	H	4	Straw Hat	-95	0	-300	Basic	
+Sombreros	H	88	Sunglasses	-95	0	-300	Basic	
+Sombreros	H	85	Swashbuckler Hat	-95	0	-300	Basic	
+Sombreros	H	26	Tiara	-95	0	-300	Basic	
+Sombreros	H	91	Tiger Hat	-95	0	-300	Basic	
+Sombreros	H	2	Top Hat	-95	0	-300	Basic	
+Sombreros	H	44	Totem Mask	-95	0	-300	Basic	
+Sombreros	H	TricornHat	Tricorn Hat	-95	0	-300	Basic	
+Sombreros	H	13	Tropiclip	-95	0	-300	Basic	
+Sombreros	H	16	Trucker Hat	-95	0	-300	Basic	
+Sombreros	H	93	Warrior Helmet	-95	0	-300	Basic	
+Sombreros	H	30	Watermelon Band	-95	0	-300	Basic	
+Sombreros	H	46	Wearable Dwarf Helm	-95	0	-300	Basic	
+Sombreros	H	WhiteBow	White Bow	-95	0	-300	Basic	
+Sombreros	H	65	White Turban	-95	0	-300	Basic	
+Sombreros	H	70	Witch Hat	-95	0	-300	Basic	
+Botas	B	504	Sneakers	-97	50	-300	Basic	1;0
+Botas	B	505	Rubber Boots	-97	50	-300	Basic	0;1
+Botas	B	506	Leather Boots	-97	100	-300	Basic	1;1
+Botas	B	507	Work Boots	-97	100	-300	Basic	2;0
+Botas	B	508	Combat Boots	-97	150	-300	Basic	3;0
+Botas	B	509	Tundra Boots	-97	150	-300	Basic	2;1
+Botas	B	806	Leprechaun Shoes	-97	150	-300	Basic	2;1
+Botas	B	510	Thermal Boots	-97	150	-300	Basic	1;2
+Botas	B	515	Cowboy Boots	-97	200	-300	Basic	2;2
+Botas	B	511	Dark Boots	-97	300	-300	Basic	4;2
+Botas	B	512	Firewalker Boots	-97	300	-300	Basic	3;3
+Botas	B	513	Genie Shoes	-97	350	-300	Basic	1;6
+Botas	B	514	Space Boots	-97	400	-300	Basic	4;4
+Botas	B	878	Crystal Shoes	-97	400	-300	Basic	3;5
+Botas	B	804	Emily's Magic Boots	-97	400	-300	Basic	4;4
+Botas	B	853	Cinderclown Shoes	-97	550	-300	Basic	6;5
+Botas	B	854	Mermaid Boots	-97	650	-300	Basic	5;8
+Botas	B	855	Dragonscale Boots	-97	350	-300	Basic	7;0
+Anillos	R	516	Small Glow Ring	-96	50	-300	Ring	
+Anillos	R	517	Glow Ring	-96	100	-300	Ring	
+Anillos	R	518	Small Magnet Ring	-96	50	-300	Ring	
+Anillos	R	519	Magnet Ring	-96	100	-300	Ring	
+Anillos	R	520	Slime Charmer Ring	-96	350	-300	Ring	
+Anillos	R	521	Warrior Ring	-96	750	-300	Ring	
+Anillos	R	522	Vampire Ring	-96	750	-300	Ring	
+Anillos	R	523	Savage Ring	-96	750	-300	Ring	
+Anillos	R	524	Ring of Yoba	-96	750	-300	Ring	
+Anillos	R	525	Sturdy Ring	-96	750	-300	Ring	
+Anillos	R	526	Burglar's Ring	-96	750	-300	Ring	
+Anillos	R	527	Iridium Band	-96	1000	-300	Ring	
+Anillos	R	528	Jukebox Ring	-96	100	-300	Ring	
+Anillos	R	529	Amethyst Ring	-96	100	-300	Ring	
+Anillos	R	530	Topaz Ring	-96	100	-300	Ring	
+Anillos	R	531	Aquamarine Ring	-96	200	-300	Ring	
+Anillos	R	532	Jade Ring	-96	200	-300	Ring	
+Anillos	R	533	Emerald Ring	-96	300	-300	Ring	
+Anillos	R	534	Ruby Ring	-96	300	-300	Ring	
+Anillos	R	801	Wedding Ring	-96	1000	-300	Ring	
+Anillos	R	810	Crabshell Ring	-96	1000	-300	Ring	
+Anillos	R	811	Napalm Ring	-96	1000	-300	Ring	
+Anillos	R	839	Thorns Ring	-96	100	-300	Ring	
+Anillos	R	859	Lucky Ring	-96	100	-300	Ring	
+Anillos	R	860	Hot Java Ring	-96	100	-300	Ring	
+Anillos	R	861	Protection Ring	-96	100	-300	Ring	
+Anillos	R	862	Soul Sapper Ring	-96	100	-300	Ring	
+Anillos	R	863	Phoenix Ring	-96	100	-300	Ring	
+Anillos	R	887	Immunity Band	-96	250	-300	Ring	
+Anillos	R	888	Glowstone Ring	-96	100	-300	Ring	
+Recursos	O	388	Madera	-16	2	-300	Basic	
+Recursos	O	709	Madera noble	-16	15	-300	Basic	
+Recursos	O	390	Piedra	-16	2	-300	Basic	
+Recursos	O	771	Fibra	-16	1	-300	Basic	
+Recursos	O	330	Arcilla	-16	20	-300	Basic	
+Recursos	O	382	Carbón	-15	15	-300	Basic	
+Recursos	O	378	Mineral de cobre	-15	5	-300	Basic	
+Recursos	O	380	Mineral de hierro	-15	10	-300	Basic	
+Recursos	O	384	Mineral de oro	-15	25	-300	Basic	
+Recursos	O	386	Mineral de iridio	-15	100	-300	Basic	
+Recursos	O	334	Lingote de cobre	-15	60	-300	Basic	
+Recursos	O	335	Lingote de hierro	-15	120	-300	Basic	
+Recursos	O	336	Lingote de oro	-15	250	-300	Basic	
+Recursos	O	337	Lingote de iridio	-15	1000	-300	Basic	
+Minerales y gemas	O	72	Diamante	-2	750	-300	Basic	
+Minerales y gemas	O	74	Esquirla prismática	-2	2000	-300	Basic	
+Minerales y gemas	O	80	Quartz	-12	25	-300	Minerals	
+Minerales y gemas	O	86	Earth Crystal	-12	50	-300	Minerals	
+Minerales y gemas	O	84	Frozen Tear	-12	75	-300	Minerals	
+Minerales y gemas	O	82	Fire Quartz	-12	100	-300	Minerals	
+Minerales y gemas	O	60	Emerald	-2	250	-300	Minerals	
+Minerales y gemas	O	62	Aquamarine	-2	180	-300	Minerals	
+Minerales y gemas	O	64	Ruby	-2	250	-300	Minerals	
+Minerales y gemas	O	66	Amethyst	-2	100	-300	Minerals	
+Minerales y gemas	O	68	Topaz	-2	80	-300	Minerals	
+Minerales y gemas	O	70	Jade	-2	200	-300	Minerals	
+Minerales y gemas	O	562	Tigerseye	-12	275	-300	Minerals	
+Minerales y gemas	O	564	Opal	-12	150	-300	Minerals	
+Minerales y gemas	O	565	Fire Opal	-12	350	-300	Minerals	
+Minerales y gemas	O	538	Alamite	-12	150	-300	Minerals	
+Minerales y gemas	O	539	Bixite	-12	300	-300	Minerals	
+Minerales y gemas	O	540	Baryte	-12	50	-300	Minerals	
+Minerales y gemas	O	541	Aerinite	-12	125	-300	Minerals	
+Minerales y gemas	O	542	Calcite	-12	75	-300	Minerals	
+Minerales y gemas	O	543	Dolomite	-12	300	-300	Minerals	
+Minerales y gemas	O	544	Esperite	-12	100	-300	Minerals	
+Minerales y gemas	O	545	Fluorapatite	-12	200	-300	Minerals	
+Minerales y gemas	O	546	Geminite	-12	150	-300	Minerals	
+Minerales y gemas	O	547	Helvite	-12	450	-300	Minerals	
+Minerales y gemas	O	548	Jamborite	-12	150	-300	Minerals	
+Minerales y gemas	O	549	Jagoite	-12	115	-300	Minerals	
+Minerales y gemas	O	550	Kyanite	-12	250	-300	Minerals	
+Minerales y gemas	O	551	Lunarite	-12	200	-300	Minerals	
+Minerales y gemas	O	552	Malachite	-12	100	-300	Minerals	
+Minerales y gemas	O	553	Neptunite	-12	400	-300	Minerals	
+Minerales y gemas	O	554	Lemon Stone	-12	200	-300	Minerals	
+Minerales y gemas	O	555	Nekoite	-12	80	-300	Minerals	
+Minerales y gemas	O	556	Orpiment	-12	80	-300	Minerals	
+Minerales y gemas	O	557	Petrified Slime	-12	120	-300	Minerals	
+Minerales y gemas	O	558	Thunder Egg	-12	100	-300	Minerals	
+Minerales y gemas	O	559	Pyrite	-12	120	-300	Minerals	
+Minerales y gemas	O	560	Ocean Stone	-12	220	-300	Minerals	
+Minerales y gemas	O	561	Ghost Crystal	-12	200	-300	Minerals	
+Minerales y gemas	O	563	Jasper	-12	150	-300	Minerals	
+Minerales y gemas	O	566	Celestine	-12	125	-300	Minerals	
+Minerales y gemas	O	567	Marble	-12	110	-300	Minerals	
+Minerales y gemas	O	568	Sandstone	-12	60	-300	Minerals	
+Minerales y gemas	O	569	Granite	-12	75	-300	Minerals	
+Minerales y gemas	O	570	Basalt	-12	175	-300	Minerals	
+Minerales y gemas	O	571	Limestone	-12	15	-300	Minerals	
+Minerales y gemas	O	572	Soapstone	-12	120	-300	Minerals	
+Minerales y gemas	O	573	Hematite	-12	150	-300	Minerals	
+Minerales y gemas	O	574	Mudstone	-12	25	-300	Minerals	
+Minerales y gemas	O	575	Obsidian	-12	200	-300	Minerals	
+Minerales y gemas	O	576	Slate	-12	85	-300	Minerals	
+Minerales y gemas	O	577	Fairy Stone	-12	250	-300	Minerals	
+Minerales y gemas	O	578	Star Shards	-12	500	-300	Minerals	
+Geodas	O	535	Geode	0	50	-300	Basic	
+Geodas	O	536	Frozen Geode	0	100	-300	Basic	
+Geodas	O	537	Magma Geode	0	150	-300	Basic	
+Geodas	O	749	Omni Geode	0	0	-300	Basic	
+Recursos	O	909	Radioactive Ore	-15	300	-300	Basic	
+Recursos	O	910	Radioactive Bar	-15	3000	-300	Basic	
+Recursos	O	338	Refined Quartz	-15	50	-300	Basic	
+Recursos	O	848	Cinder Shard	-16	50	-300	Basic	
+Recursos	O	881	Bone Fragment	-16	12	-300	Basic	
+Geodas	O	275	Artifact Trove	0	0	-300	Basic	
+Geodas	O	791	Golden Coconut	0	0	-300	Basic	
+Peces	O	128	Pufferfish	-4	200	-40	Fish	
+Peces	O	129	Anchovy	-4	30	5	Fish	
+Peces	O	130	Tuna	-4	100	15	Fish	
+Peces	O	131	Sardine	-4	40	5	Fish	
+Peces	O	132	Bream	-4	45	5	Fish	
+Peces	O	136	Largemouth Bass	-4	100	15	Fish	
+Peces	O	137	Smallmouth Bass	-4	50	10	Fish	
+Peces	O	138	Rainbow Trout	-4	65	10	Fish	
+Peces	O	139	Salmon	-4	75	15	Fish	
+Peces	O	140	Walleye	-4	105	12	Fish	
+Peces	O	141	Perch	-4	55	10	Fish	
+Peces	O	142	Carp	-4	30	5	Fish	
+Peces	O	143	Catfish	-4	200	20	Fish	
+Peces	O	144	Pike	-4	100	15	Fish	
+Peces	O	145	Sunfish	-4	30	5	Fish	
+Peces	O	146	Red Mullet	-4	75	10	Fish	
+Peces	O	147	Herring	-4	30	5	Fish	
+Peces	O	148	Eel	-4	85	12	Fish	
+Peces	O	149	Octopus	-4	150	-300	Fish	
+Peces	O	150	Red Snapper	-4	50	10	Fish	
+Peces	O	151	Squid	-4	80	10	Fish	
+Peces	O	152	Seaweed	-4	20	5	Fish	
+Peces	O	153	Green Algae	-4	15	5	Fish	
+Peces	O	154	Sea Cucumber	-4	75	-10	Fish	
+Peces	O	155	Super Cucumber	-4	250	50	Fish	
+Peces	O	156	Ghostfish	-4	45	15	Fish	
+Peces	O	157	White Algae	-4	25	8	Fish	
+Peces	O	158	Stonefish	-4	300	-300	Fish	
+Peces	O	159	Crimsonfish	-4	1500	15	Fish	
+Peces	O	160	Angler	-4	900	10	Fish	
+Peces	O	161	Ice Pip	-4	500	15	Fish	
+Peces	O	162	Lava Eel	-4	700	20	Fish	
+Peces	O	163	Legend	-4	5000	200	Fish	
+Peces	O	164	Sandfish	-4	75	5	Fish	
+Peces	O	165	Scorpion Carp	-4	150	-50	Fish	
+Peces	O	267	Flounder	-4	100	15	Fish	
+Peces	O	269	Midnight Carp	-4	150	20	Fish	
+Peces	O	372	Clam	-4	50	-300	Fish	
+Peces	O	682	Mutant Carp	-4	1000	10	Fish	
+Peces	O	698	Sturgeon	-4	200	10	Fish	
+Peces	O	699	Tiger Trout	-4	150	10	Fish	
+Peces	O	700	Bullhead	-4	75	10	Fish	
+Peces	O	701	Tilapia	-4	75	10	Fish	
+Peces	O	702	Chub	-4	50	10	Fish	
+Peces	O	704	Dorado	-4	100	10	Fish	
+Peces	O	705	Albacore	-4	75	10	Fish	
+Peces	O	706	Shad	-4	60	10	Fish	
+Peces	O	707	Lingcod	-4	120	10	Fish	
+Peces	O	708	Halibut	-4	80	10	Fish	
+Peces	O	715	Lobster	-4	120	-300	Fish	
+Peces	O	716	Crayfish	-4	75	-300	Fish	
+Peces	O	717	Crab	-4	100	-300	Fish	
+Peces	O	718	Cockle	-4	50	-300	Fish	
+Peces	O	719	Mussel	-4	30	-300	Fish	
+Peces	O	720	Shrimp	-4	60	-300	Fish	
+Peces	O	721	Snail	-4	65	-300	Fish	
+Peces	O	722	Periwinkle	-4	20	-300	Fish	
+Peces	O	723	Oyster	-4	40	-300	Fish	
+Peces	O	734	Woodskip	-4	75	10	Fish	
+Peces	O	775	Glacierfish	-4	1000	10	Fish	
+Peces	O	795	Void Salmon	-4	150	25	Fish	
+Peces	O	796	Slimejack	-4	100	15	Fish	
+Peces	O	798	Midnight Squid	-4	100	15	Fish	
+Peces	O	799	Spook Fish	-4	220	15	Fish	
+Peces	O	800	Blobfish	-4	500	15	Fish	
+Peces	O	836	Stingray	-4	180	15	Fish	
+Peces	O	837	Lionfish	-4	100	15	Fish	
+Peces	O	838	Blue Discus	-4	120	15	Fish	
+Peces	O	898	Son of Crimsonfish	-4	1500	15	Fish	
+Peces	O	899	Ms. Angler	-4	900	10	Fish	
+Peces	O	900	Legend II	-4	5000	200	Fish	
+Peces	O	901	Radioactive Carp	-4	1000	10	Fish	
+Peces	O	902	Glacierfish Jr.	-4	1000	10	Fish	
+Peces	O	Goby	Goby	-4	150	-25	Fish	
+Peces	O	SeaJelly	Sea Jelly	-4	200	35	Fish	
+Peces	O	RiverJelly	River Jelly	-4	125	30	Fish	
+Peces	O	CaveJelly	Cave Jelly	-4	180	30	Fish	
+Comida	O	194	Fried Egg	-7	35	20	Cooking	
+Comida	O	195	Omelet	-7	125	40	Cooking	
+Comida	O	196	Salad	-7	110	45	Cooking	
+Comida	O	197	Cheese Cauliflower	-7	300	55	Cooking	
+Comida	O	198	Baked Fish	-7	100	30	Cooking	
+Comida	O	199	Parsnip Soup	-7	120	34	Cooking	
+Comida	O	200	Vegetable Medley	-7	120	66	Cooking	
+Comida	O	201	Complete Breakfast	-7	350	80	Cooking	
+Comida	O	202	Fried Calamari	-7	150	32	Cooking	
+Comida	O	203	Strange Bun	-7	225	40	Cooking	
+Comida	O	204	Lucky Lunch	-7	250	40	Cooking	
+Comida	O	205	Fried Mushroom	-7	200	54	Cooking	
+Comida	O	206	Pizza	-7	300	60	Cooking	
+Comida	O	207	Bean Hotpot	-7	100	50	Cooking	
+Comida	O	208	Glazed Yams	-7	200	80	Cooking	
+Comida	O	209	Carp Surprise	-7	150	36	Cooking	
+Comida	O	210	Hashbrowns	-7	120	36	Cooking	
+Comida	O	211	Pancakes	-7	80	36	Cooking	
+Comida	O	212	Salmon Dinner	-7	300	50	Cooking	
+Comida	O	213	Fish Taco	-7	500	66	Cooking	
+Comida	O	214	Crispy Bass	-7	150	36	Cooking	
+Comida	O	215	Pepper Poppers	-7	200	52	Cooking	
+Comida	O	216	Bread	-7	60	20	Cooking	
+Comida	O	218	Tom Kha Soup	-7	250	70	Cooking	
+Comida	O	219	Trout Soup	-7	100	40	Cooking	
+Comida	O	220	Chocolate Cake	-7	200	60	Cooking	
+Comida	O	221	Pink Cake	-7	480	100	Cooking	
+Comida	O	222	Rhubarb Pie	-7	400	86	Cooking	
+Comida	O	223	Cookie	-7	140	36	Cooking	
+Comida	O	224	Spaghetti	-7	120	30	Cooking	
+Comida	O	225	Fried Eel	-7	120	30	Cooking	
+Comida	O	226	Spicy Eel	-7	175	46	Cooking	
+Comida	O	227	Sashimi	-7	75	30	Cooking	
+Comida	O	228	Maki Roll	-7	220	40	Cooking	
+Comida	O	229	Tortilla	-7	50	20	Cooking	
+Comida	O	230	Red Plate	-7	400	96	Cooking	
+Comida	O	231	Eggplant Parmesan	-7	200	70	Cooking	
+Comida	O	232	Rice Pudding	-7	260	46	Cooking	
+Comida	O	233	Ice Cream	-7	120	40	Cooking	
+Comida	O	234	Blueberry Tart	-7	150	50	Cooking	
+Comida	O	235	Autumn's Bounty	-7	350	88	Cooking	
+Comida	O	236	Pumpkin Soup	-7	300	80	Cooking	
+Comida	O	237	Super Meal	-7	220	64	Cooking	
+Comida	O	238	Cranberry Sauce	-7	120	50	Cooking	
+Comida	O	239	Stuffing	-7	165	68	Cooking	
+Comida	O	240	Farmer's Lunch	-7	150	80	Cooking	
+Comida	O	241	Survival Burger	-7	180	50	Cooking	
+Comida	O	242	Dish O' The Sea	-7	220	60	Cooking	
+Comida	O	243	Miner's Treat	-7	200	50	Cooking	
+Comida	O	244	Roots Platter	-7	100	50	Cooking	
+Comida	O	253	Triple Shot Espresso	-7	450	3	Cooking	
+Comida	O	265	Seafoam Pudding	-7	300	70	Cooking	
+Comida	O	456	Algae Soup	-7	100	30	Cooking	
+Comida	O	457	Pale Broth	-7	150	50	Cooking	
+Comida	O	604	Plum Pudding	-7	260	70	Cooking	
+Comida	O	605	Artichoke Dip	-7	210	40	Cooking	
+Comida	O	606	Stir Fry	-7	335	80	Cooking	
+Comida	O	607	Roasted Hazelnuts	-7	270	70	Cooking	
+Comida	O	608	Pumpkin Pie	-7	385	90	Cooking	
+Comida	O	609	Radish Salad	-7	300	80	Cooking	
+Comida	O	610	Fruit Salad	-7	450	105	Cooking	
+Comida	O	611	Blackberry Cobbler	-7	260	70	Cooking	
+Comida	O	612	Cranberry Candy	-7	175	50	Cooking	
+Comida	O	618	Bruschetta	-7	210	45	Cooking	
+Comida	O	648	Coleslaw	-7	345	85	Cooking	
+Comida	O	649	Fiddlehead Risotto	-7	350	90	Cooking	
+Comida	O	651	Poppyseed Muffin	-7	250	60	Cooking	
+Comida	O	727	Chowder	-7	135	90	Cooking	
+Comida	O	728	Fish Stew	-7	175	90	Cooking	
+Comida	O	729	Escargot	-7	125	90	Cooking	
+Comida	O	730	Lobster Bisque	-7	205	90	Cooking	
+Comida	O	731	Maple Bar	-7	300	90	Cooking	
+Comida	O	732	Crab Cakes	-7	275	90	Cooking	
+Comida	O	733	Shrimp Cocktail	-7	160	90	Cooking	
+Comida	O	903	Ginger Ale	-7	200	25	Cooking	
+Comida	O	904	Banana Pudding	-7	260	50	Cooking	
+Comida	O	905	Mango Sticky Rice	-7	250	45	Cooking	
+Comida	O	906	Poi	-7	400	30	Cooking	
+Comida	O	907	Tropical Curry	-7	500	60	Cooking	
+Comida	O	921	Squid Ink Ravioli	-7	150	50	Cooking	
+Comida	O	MossSoup	Moss Soup	-7	80	28	Cooking	
+Cultivos	O	24	Parsnip	-75	35	-300	Basic	
+Semillas	O	472	Parsnip Seeds	-74	10	-300	Seeds	
+Cultivos	O	188	Green Bean	-75	40	-300	Basic	
+Semillas	O	473	Bean Starter	-74	30	-300	Seeds	
+Cultivos	O	190	Cauliflower	-75	175	-300	Basic	
+Semillas	O	474	Cauliflower Seeds	-74	40	-300	Seeds	
+Cultivos	O	192	Potato	-75	80	-300	Basic	
+Semillas	O	475	Potato Seeds	-74	25	-300	Seeds	
+Cultivos	O	248	Garlic	-75	60	-300	Basic	
+Semillas	O	476	Garlic Seeds	-74	20	-300	Seeds	
+Cultivos	O	250	Kale	-75	110	-300	Basic	
+Semillas	O	477	Kale Seeds	-74	35	-300	Seeds	
+Cultivos	O	252	Rhubarb	-79	220	-300	Basic	
+Semillas	O	478	Rhubarb Seeds	-74	50	-300	Seeds	
+Cultivos	O	400	Strawberry	-79	120	-300	Basic	
+Semillas	O	745	Strawberry Seeds	-74	0	-300	Seeds	
+Cultivos	O	271	Unmilled Rice	-75	30	-300	Basic	
+Semillas	O	273	Rice Shoot	-74	20	-300	Seeds	
+Cultivos	O	591	Tulip	-80	30	-300	Basic	
+Semillas	O	427	Tulip Bulb	-74	10	-300	Seeds	
+Cultivos	O	597	Blue Jazz	-80	50	-300	Basic	
+Semillas	O	429	Jazz Seeds	-74	15	-300	Seeds	
+Cultivos	O	Carrot	Carrot	-75	35	-300	Basic	
+Semillas	O	CarrotSeeds	Carrot Seeds	-74	15	-300	Seeds	
+Cultivos	O	433	Coffee Bean	-75	15	-300	Basic	
+Cultivos	O	254	Melon	-79	250	-300	Basic	
+Semillas	O	479	Melon Seeds	-74	40	-300	Seeds	
+Cultivos	O	256	Tomato	-75	60	-300	Basic	
+Semillas	O	480	Tomato Seeds	-74	25	-300	Seeds	
+Cultivos	O	258	Blueberry	-79	50	-300	Basic	
+Semillas	O	481	Blueberry Seeds	-74	40	-300	Seeds	
+Cultivos	O	260	Hot Pepper	-79	40	-300	Basic	
+Semillas	O	482	Pepper Seeds	-74	20	-300	Seeds	
+Cultivos	O	264	Radish	-75	90	-300	Basic	
+Semillas	O	484	Radish Seeds	-74	20	-300	Seeds	
+Cultivos	O	266	Red Cabbage	-75	260	-300	Basic	
+Semillas	O	485	Red Cabbage Seeds	-74	50	-300	Seeds	
+Cultivos	O	268	Starfruit	-79	750	-300	Basic	
+Semillas	O	486	Starfruit Seeds	-74	200	-300	Seeds	
+Cultivos	O	304	Hops	-75	25	-300	Basic	
+Semillas	O	302	Hops Starter	-74	30	-300	Seeds	
+Cultivos	O	376	Poppy	-80	140	-300	Basic	
+Semillas	O	453	Poppy Seeds	-74	50	-300	Seeds	
+Cultivos	O	593	Summer Spangle	-80	90	-300	Basic	
+Semillas	O	455	Spangle Seeds	-74	25	-300	Seeds	
+Cultivos	O	SummerSquash	Summer Squash	-75	45	-300	Basic	
+Semillas	O	SummerSquashSeeds	Summer Squash Seeds	-74	20	-300	Seeds	
+Cultivos	O	830	Taro Root	-75	100	-300	Basic	
+Semillas	O	831	Taro Tuber	-74	20	-300	Seeds	
+Cultivos	O	270	Corn	-75	50	-300	Basic	
+Semillas	O	487	Corn Seeds	-74	75	-300	Seeds	
+Cultivos	O	262	Wheat	-75	25	-300	Basic	
+Semillas	O	483	Wheat Seeds	-74	5	-300	Seeds	
+Cultivos	O	421	Sunflower	-80	80	-300	Basic	
+Semillas	O	431	Sunflower Seeds	-74	20	-300	Seeds	
+Cultivos	O	276	Pumpkin	-75	320	-300	Basic	
+Semillas	O	490	Pumpkin Seeds	-74	50	-300	Seeds	
+Cultivos	O	272	Eggplant	-75	60	-300	Basic	
+Semillas	O	488	Eggplant Seeds	-74	10	-300	Seeds	
+Cultivos	O	274	Artichoke	-75	160	-300	Basic	
+Semillas	O	489	Artichoke Seeds	-74	15	-300	Seeds	
+Cultivos	O	300	Amaranth	-75	150	-300	Basic	
+Semillas	O	299	Amaranth Seeds	-74	35	-300	Seeds	
+Cultivos	O	398	Grape	-79	80	-300	Basic	
+Semillas	O	301	Grape Starter	-74	30	-300	Seeds	
+Cultivos	O	282	Cranberries	-79	75	-300	Basic	
+Semillas	O	493	Cranberry Seeds	-74	120	-300	Seeds	
+Cultivos	O	278	Bok Choy	-75	80	-300	Basic	
+Semillas	O	491	Bok Choy Seeds	-74	25	-300	Seeds	
+Cultivos	O	280	Yam	-75	160	-300	Basic	
+Semillas	O	492	Yam Seeds	-74	30	-300	Seeds	
+Cultivos	O	284	Beet	-75	100	-300	Basic	
+Semillas	O	494	Beet Seeds	-74	10	-300	Seeds	
+Cultivos	O	417	Sweet Gem Berry	-75	3000	-300	Basic	
+Semillas	O	347	Rare Seed	-74	200	-300	Seeds	
+Cultivos	O	595	Fairy Rose	-80	290	-300	Basic	
+Semillas	O	425	Fairy Seeds	-74	100	-300	Seeds	
+Cultivos	O	Broccoli	Broccoli	-75	70	-300	Basic	
+Semillas	O	BroccoliSeeds	Broccoli Seeds	-74	40	-300	Seeds	
+Cultivos	O	Powdermelon	Powdermelon	-79	60	-300	Basic	
+Semillas	O	PowdermelonSeeds	Powdermelon Seeds	-74	20	-300	Seeds	
+Cultivos	O	454	Ancient Fruit	-79	550	-300	Basic	
+Semillas	O	499	Ancient Seeds	-74	30	-300	Seeds	
+Cultivos	O	90	Cactus Fruit	-79	75	-300	Basic	
+Semillas	O	802	Cactus Seeds	-74	0	-300	Seeds	
+Cultivos	O	832	Pineapple	-79	300	-300	Basic	
+Semillas	O	833	Pineapple Seeds	-74	240	-300	Seeds	
+Cultivos	O	889	Qi Fruit	-79	1	-300	Basic	
+Semillas	O	890	Qi Bean	-74	1	-300	Seeds	
+Cultivos	O	815	Tea Leaves	-75	50	-300	Basic	
+Semillas	O	251	Tea Sapling	-74	250	-300	Seeds	
+Semillas	O	885	Fiber Seeds	-74	5	-300	Seeds	
+Semillas	O	629	Apricot Sapling	-74	0	-300	Basic	
+Semillas	O	628	Cherry Sapling	-74	0	-300	Basic	
+Semillas	O	630	Orange Sapling	-74	0	-300	Basic	
+Semillas	O	631	Peach Sapling	-74	0	-300	Basic	
+Semillas	O	69	Banana Sapling	-74	0	-300	Basic	
+Semillas	O	835	Mango Sapling	-74	0	-300	Basic	
+Semillas	O	633	Apple Sapling	-74	0	-300	Basic	
+Semillas	O	632	Pomegranate Sapling	-74	0	-300	Basic	
+Recolección	O	410	Blackberry	-81	20	10	Basic	
+Recolección	O	78	Cave Carrot	-81	25	12	Basic	
+Recolección	O	281	Chanterelle	-81	160	30	Basic	
+Recolección	O	88	Coconut	-81	100	-300	Basic	
+Recolección	O	404	Common Mushroom	-81	40	15	Basic	
+Recolección	O	393	Coral	-81	80	-300	Basic	
+Recolección	O	418	Crocus	-81	60	0	Basic	
+Recolección	O	414	Crystal Fruit	-81	150	25	Basic	
+Recolección	O	18	Daffodil	-81	30	0	Basic	
+Recolección	O	22	Dandelion	-81	40	10	Basic	
+Recolección	O	259	Fiddlehead Fern	-81	90	10	Basic	
+Recolección	O	829	Ginger	-81	60	10	Basic	
+Recolección	O	408	Hazelnut	-81	90	12	Basic	
+Recolección	O	283	Holly	-81	80	-15	Basic	
+Recolección	O	20	Leek	-81	60	16	Basic	
+Recolección	O	851	Magma Cap	-81	400	70	Basic	
+Recolección	O	257	Morel	-81	150	8	Basic	
+Recolección	O	392	Nautilus Shell	-81	120	-300	Basic	
+Recolección	O	422	Purple Mushroom	-81	250	50	Basic	
+Recolección	O	394	Rainbow Shell	-81	300	-300	Basic	
+Recolección	O	420	Red Mushroom	-81	75	-20	Basic	
+Recolección	O	296	Salmonberry	-81	5	10	Basic	
+Recolección	O	92	Sap	-81	2	-1	Basic	
+Recolección	O	397	Sea Urchin	-81	160	-300	Basic	
+Recolección	O	416	Snow Yam	-81	100	12	Basic	
+Recolección	O	396	Spice Berry	-81	80	10	Basic	
+Recolección	O	399	Spring Onion	-81	8	5	Basic	
+Recolección	O	402	Sweet Pea	-81	50	0	Basic	
+Recolección	O	16	Wild Horseradish	-81	50	5	Basic	
+Recolección	O	406	Wild Plum	-81	80	10	Basic	
+Recolección	O	412	Winter Root	-81	70	10	Basic	
+Recolección	O	787	Battery Pack	-81	500	-300	Basic	
+Recolección	O	812	Roe	-81	30	20	Basic	
+Recolección	O	812S	Sturgeon Roe	-81	130	20	Basic	
+Recolección	O	814	Squid Ink	-81	110	-300	Basic	
+Recolección	O	Moss	Moss	-81	5	-300	Basic	
+Artesanía	O	340	Honey	-26	0	-300	Basic	
+Artesanía	O	348	Wine	-26	0	-300	Basic	
+Artesanía	O	350	Juice	-26	0	-300	Basic	
+Artesanía	O	303	Pale Ale	-26	300	20	Basic	
+Artesanía	O	346	Beer	-26	200	20	Basic	
+Artesanía	O	459	Mead	-26	300	30	Basic	
+Artesanía	O	395	Coffee	-26	150	1	Basic	
+Artesanía	O	419	Vinegar	-26	100	5	Basic	
+Artesanía	O	614	Green Tea	-26	100	5	Basic	
+Artesanía	O	344	Jelly	-26	0	-300	Basic	
+Artesanía	O	342	Pickles	-26	0	-300	Basic	
+Artesanía	O	447	Aged Roe	-26	0	40	Basic	
+Artesanía	O	445	Caviar	-26	500	70	Basic	
+Artesanía	O	424	Cheese	-26	230	50	Basic	
+Artesanía	O	426	Goat Cheese	-26	400	50	Basic	
+Artesanía	O	428	Cloth	-26	470	-300	Basic	
+Artesanía	O	432	Truffle Oil	-26	1065	15	Basic	
+Artesanía	O	247	Oil	-26	100	5	Basic	
+Artesanía	O	306	Mayonnaise	-26	190	20	Basic	
+Artesanía	O	307	Duck Mayonnaise	-26	375	30	Basic	
+Artesanía	O	308	Void Mayonnaise	-26	275	-30	Basic	
+Artesanía	O	807	Dinosaur Mayonnaise	-26	800	50	Basic	
+Artesanía	O	Raisins	Raisins	-26	600	50	Basic	
+Artesanía	O	DriedFruit	Dried Fruit	-26	0	-300	Basic	
+Artesanía	O	DriedMushrooms	Dried Mushrooms	-26	0	-300	Basic	
+Artesanía	O	SmokedFish	Smoked Fish	-26	0	-300	Basic	
+Artesanía	O	MysticSyrup	Mystic Syrup	-26	1000	200	Basic	
+Artesanía	O	724	Maple Syrup	-26	200	20	Basic	
+Artesanía	O	725	Oak Resin	-26	150	-300	Basic	
+Artesanía	O	726	Pine Tar	-26	100	-300	Basic	
+Artefactos	O	96	Dwarf Scroll I	0	1	-300	Arch	
+Artefactos	O	97	Dwarf Scroll II	0	1	-300	Arch	
+Artefactos	O	98	Dwarf Scroll III	0	1	-300	Arch	
+Artefactos	O	99	Dwarf Scroll IV	0	1	-300	Arch	
+Artefactos	O	100	Chipped Amphora	0	40	-300	Arch	
+Artefactos	O	101	Arrowhead	0	40	-300	Arch	
+Artefactos	O	103	Ancient Doll	0	60	-300	Arch	
+Artefactos	O	104	Elvish Jewelry	0	200	-300	Arch	
+Artefactos	O	105	Chewing Stick	0	50	-300	Arch	
+Artefactos	O	106	Ornamental Fan	0	300	-300	Arch	
+Artefactos	O	107	Dinosaur Egg	0	350	-300	Arch	
+Artefactos	O	108	Rare Disc	0	300	-300	Arch	
+Artefactos	O	109	Ancient Sword	0	100	-300	Arch	
+Artefactos	O	110	Rusty Spoon	0	25	-300	Arch	
+Artefactos	O	111	Rusty Spur	0	25	-300	Arch	
+Artefactos	O	112	Rusty Cog	0	25	-300	Arch	
+Artefactos	O	113	Chicken Statue	0	50	-300	Arch	
+Artefactos	O	114	Ancient Seed	0	5	-300	Arch	
+Artefactos	O	115	Prehistoric Tool	0	50	-300	Arch	
+Artefactos	O	116	Dried Starfish	0	40	-300	Arch	
+Artefactos	O	117	Anchor	0	100	-300	Arch	
+Artefactos	O	118	Glass Shards	0	20	-300	Arch	
+Artefactos	O	119	Bone Flute	0	100	-300	Arch	
+Artefactos	O	120	Prehistoric Handaxe	0	50	-300	Arch	
+Artefactos	O	121	Dwarvish Helm	0	100	-300	Arch	
+Artefactos	O	122	Dwarf Gadget	0	200	-300	Arch	
+Artefactos	O	123	Ancient Drum	0	100	-300	Arch	
+Artefactos	O	124	Golden Mask	0	500	-300	Arch	
+Artefactos	O	125	Golden Relic	0	250	-300	Arch	
+Artefactos	O	126	Strange Doll (green)	0	1000	-300	Arch	
+Artefactos	O	127	Strange Doll (yellow)	0	1000	-300	Arch	
+Artefactos	O	579	Prehistoric Scapula	0	100	-300	Arch	
+Artefactos	O	580	Prehistoric Tibia	0	100	-300	Arch	
+Artefactos	O	581	Prehistoric Skull	0	100	-300	Arch	
+Artefactos	O	582	Skeletal Hand	0	100	-300	Arch	
+Artefactos	O	583	Prehistoric Rib	0	100	-300	Arch	
+Artefactos	O	584	Prehistoric Vertebra	0	100	-300	Arch	
+Artefactos	O	585	Skeletal Tail	0	100	-300	Arch	
+Artefactos	O	586	Nautilus Fossil	0	80	-300	Arch	
+Artefactos	O	587	Amphibian Fossil	0	150	-300	Arch	
+Artefactos	O	588	Palm Fossil	0	100	-300	Arch	
+Artefactos	O	589	Trilobite	0	50	-300	Arch	
+Pesca (cebos y aparejos)	O	685	Bait	-21	1	-300	Basic	
+Pesca (cebos y aparejos)	O	ChallengeBait	Challenge Bait	-21	1	-300	Basic	
+Pesca (cebos y aparejos)	O	DeluxeBait	Deluxe Bait	-21	1	-300	Basic	
+Pesca (cebos y aparejos)	O	908	Magic Bait	-21	1	-300	Basic	
+Pesca (cebos y aparejos)	O	703	Magnet	-21	15	-300	Basic	
+Pesca (cebos y aparejos)	O	SpecificBait	Specific Bait	-21	5	-300	Basic	
+Pesca (cebos y aparejos)	O	774	Wild Bait	-21	15	-300	Basic	
+Pesca (cebos y aparejos)	O	691	Barbed Hook	-22	500	-300	Basic	
+Pesca (cebos y aparejos)	O	695	Cork Bobber	-22	250	-300	Basic	
+Pesca (cebos y aparejos)	O	856	Curiosity Lure	-22	500	-300	Basic	
+Pesca (cebos y aparejos)	O	687	Dressed Spinner	-22	500	-300	Basic	
+Pesca (cebos y aparejos)	O	692	Lead Bobber	-22	150	-300	Basic	
+Pesca (cebos y aparejos)	O	877	Quality Bobber	-22	300	-300	Basic	
+Pesca (cebos y aparejos)	O	SonarBobber	Sonar Bobber	-22	250	-300	Basic	
+Pesca (cebos y aparejos)	O	686	Spinner	-22	250	-300	Basic	
+Pesca (cebos y aparejos)	O	694	Trap Bobber	-22	200	-300	Basic	
+Pesca (cebos y aparejos)	O	693	Treasure Hunter	-22	250	-300	Basic	
+Botín de monstruos	O	684	Bug Meat	-28	8	-300	Basic	
+Botín de monstruos	O	766	Slime	-28	5	-300	Basic	
+Botín de monstruos	O	767	Bat Wing	-28	15	-300	Basic	
+Botín de monstruos	O	768	Solar Essence	-28	40	-300	Basic	
+Botín de monstruos	O	769	Void Essence	-28	50	-300	Basic	
+Botín de monstruos	O	852	Dragon Tooth	-28	500	-300	Basic	
+Fabricables	O	287	Bomb	-8	0	-300	Crafting	
+Fabricables	O	286	Cherry Bomb	-8	0	-300	Crafting	
+Fabricables	O	288	Mega Bomb	-8	0	-300	Crafting	
+Fabricables	O	325	Gate	-8	0	-300	Crafting	
+Fabricables	O	298	Hardwood Fence	-8	0	-300	Crafting	
+Fabricables	O	324	Iron Fence	-8	0	-300	Crafting	
+Fabricables	O	323	Stone Fence	-8	0	-300	Crafting	
+Fabricables	O	322	Wood Fence	-8	0	-300	Crafting	
+Máquinas y muebles de granja	C	BigChest	Big Chest	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	BigStoneChest	Big Stone Chest	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	130	Chest	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	232	Stone Chest	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	39	Dark Sign	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	38	Stone Sign	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	TextSign	Text Sign	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	37	Wood Sign	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	10	Bee House	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	163	Cask	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	16	Cheese Press	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	Dehydrator	Dehydrator	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	FishSmoker	Fish Smoker	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	12	Keg	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	17	Loom	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	24	Mayonnaise Machine	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	19	Oil Maker	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	15	Preserves Jar	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	BaitMaker	Bait Maker	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	90	Bone Mill	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	114	Charcoal Kiln	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	21	Crystalarium	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	DeluxeWormBin	Deluxe Worm Bin	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	13	Furnace	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	182	Geode Crusher	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	HeavyFurnace	Heavy Furnace	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	264	Heavy Tapper	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	9	Lightning Rod	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	MushroomLog	Mushroom Log	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	254	Ostrich Incubator	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	20	Recycling Machine	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	25	Seed Maker	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	158	Slime Egg-Press	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	156	Slime Incubator	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	105	Tapper	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	154	Worm Bin	-9	0	-300	Crafting	
+Fabricables	O	645	Iridium Sprinkler	-8	0	-300	Crafting	
+Fabricables	O	621	Quality Sprinkler	-8	0	-300	Crafting	
+Fabricables	O	599	Sprinkler	-8	0	-300	Crafting	
+Máquinas y muebles de granja	C	150	Barrel Brazier	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	146	Campfire	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	148	Carved Brazier	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	145	Gold Brazier	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	153	Iron Lamp-post	-9	0	-300	Crafting	
+Fabricables	O	746	Jack-O-Lantern	-8	0	-300	Crafting	
+Máquinas y muebles de granja	C	151	Marble Brazier	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	149	Skull Brazier	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	144	Stone Brazier	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	147	Stump Brazier	-9	0	-300	Crafting	
+Fabricables	O	93	Torch	-8	0	-300	Crafting	
+Máquinas y muebles de granja	C	152	Wood Lamp-post	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	143	Wooden Brazier	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	167	Deluxe Scarecrow	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	62	Garden Pot	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	275	Hopper	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	8	Scarecrow	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	108	Tub o' Flowers	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	83	Wicked Statue	-9	0	-300	Crafting	
+Fabricables	O	463	Drum Block	-8	0	-300	Crafting	
+Fabricables	O	464	Flute Block	-8	0	-300	Crafting	
+Fabricables	O	710	Crab Pot	-8	0	-300	Crafting	
+Fabricables	O	293	Brick Floor	-8	0	-300	Crafting	
+Fabricables	O	333	Crystal Floor	-8	0	-300	Crafting	
+Fabricables	O	840	Rustic Plank Floor	-8	0	-300	Crafting	
+Fabricables	O	329	Stone Floor	-8	0	-300	Crafting	
+Fabricables	O	841	Stone Walkway Floor	-8	0	-300	Crafting	
+Fabricables	O	401	Straw Floor	-8	0	-300	Crafting	
+Fabricables	O	331	Weathered Floor	-8	0	-300	Crafting	
+Fabricables	O	328	Wood Floor	-8	0	-300	Crafting	
+Fabricables	O	411	Cobblestone Path	-8	0	-300	Crafting	
+Fabricables	O	409	Crystal Path	-8	0	-300	Crafting	
+Fabricables	O	407	Gravel Path	-8	0	-300	Crafting	
+Fabricables	O	415	Stepping Stone Path	-8	0	-300	Crafting	
+Fabricables	O	405	Wood Path	-8	0	-300	Crafting	
+Fabricables	O	368	Basic Fertilizer	-8	0	-300	Crafting	
+Fabricables	O	370	Basic Retaining Soil	-8	0	-300	Crafting	
+Fabricables	O	BlueGrassStarter	Blue Grass Starter	-8	0	-300	Crafting	
+Fabricables	O	919	Deluxe Fertilizer	-8	0	-300	Crafting	
+Fabricables	O	920	Deluxe Retaining Soil	-8	0	-300	Crafting	
+Fabricables	O	466	Deluxe Speed-Gro	-8	0	-300	Crafting	
+Fabricables	O	297	Grass Starter	-8	0	-300	Crafting	
+Fabricables	O	918	Hyper Speed-Gro	-8	0	-300	Crafting	
+Fabricables	O	MysticTreeSeed	Mystic Tree Seed	-8	0	-300	Crafting	
+Fabricables	O	369	Quality Fertilizer	-8	0	-300	Crafting	
+Fabricables	O	371	Quality Retaining Soil	-8	0	-300	Crafting	
+Fabricables	O	465	Speed-Gro	-8	0	-300	Crafting	
+Fabricables	O	805	Tree Fertilizer	-8	0	-300	Crafting	
+Fabricables	O	497	Fall Seeds	-8	0	-300	Crafting	
+Fabricables	O	495	Spring Seeds	-8	0	-300	Crafting	
+Fabricables	O	496	Summer Seeds	-8	0	-300	Crafting	
+Fabricables	O	498	Winter Seeds	-8	0	-300	Crafting	
+Fabricables	O	926	Cookout Kit	-8	0	-300	Crafting	
+Fabricables	O	681	Rain Totem	-8	0	-300	Crafting	
+Fabricables	O	TentKit	Tent Kit	-8	0	-300	Crafting	
+Fabricables	O	TreasureTotem	Treasure Totem	-8	0	-300	Crafting	
+Fabricables	O	690	Warp Totem: Beach	-8	0	-300	Crafting	
+Fabricables	O	261	Warp Totem: Desert	-8	0	-300	Crafting	
+Fabricables	O	688	Warp Totem: Farm	-8	0	-300	Crafting	
+Fabricables	O	886	Warp Totem: Island	-8	0	-300	Crafting	
+Fabricables	O	689	Warp Totem: Mountains	-8	0	-300	Crafting	
+Fabricables	O	403	Field Snack	-8	0	-300	Crafting	
+Fabricables	O	874	Bug Steak	-8	0	-300	Crafting	
+Fabricables	O	441	Explosive Ammo	-8	0	-300	Crafting	
+Fabricables	O	872	Fairy Dust	-8	0	-300	Crafting	
+Fabricables	O	773	Life Elixir	-8	0	-300	Crafting	
+Fabricables	O	879	Monster Musk	-8	0	-300	Crafting	
+Fabricables	O	772	Oil of Garlic	-8	0	-300	Crafting	
+Máquinas y muebles de granja	C	Anvil	Anvil	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	239	Farm Computer	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	MiniForge	Mini-Forge	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	209	Mini-Jukebox	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	238	Mini-Obelisk	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	231	Solar Panel	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	71	Staircase	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	StatueOfBlessings	Statue Of Blessings	-9	0	-300	Crafting	
+Máquinas y muebles de granja	C	StatueOfTheDwarfKing	Statue Of The Dwarf King	-9	0	-300	Crafting	
+Productos animales	O	176	Huevo blanco	-5	50	-300	Basic	
+Productos animales	O	174	Huevo blanco grande	-5	95	-300	Basic	
+Productos animales	O	180	Huevo marrón	-5	50	-300	Basic	
+Productos animales	O	182	Huevo marrón grande	-5	95	-300	Basic	
+Productos animales	O	442	Huevo de pato	-5	95	-300	Basic	
+Productos animales	O	305	Huevo del vacío	-5	65	-300	Basic	
+Productos animales	O	184	Leche	-6	125	-300	Basic	
+Productos animales	O	186	Leche grande	-6	190	-300	Basic	
+Productos animales	O	436	Leche de cabra	-6	225	-300	Basic	
+Productos animales	O	438	Leche de cabra grande	-6	345	-300	Basic	
+Productos animales	O	440	Lana	-18	340	-300	Basic	
+Productos animales	O	444	Pluma de pato	-18	250	-300	Basic	
+Productos animales	O	446	Pata de conejo	-18	565	-300	Basic	
+Productos animales	O	430	Trufa	-17	625	-300	Basic	
