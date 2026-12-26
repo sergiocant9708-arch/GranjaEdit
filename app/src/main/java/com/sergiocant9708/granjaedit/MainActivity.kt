@@ -4,6 +4,9 @@ import android.content.ContentValues
 import android.content.Context
 import android.os.Bundle
 import android.os.Environment
+import java.io.ByteArrayOutputStream
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 import android.provider.MediaStore
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -94,6 +97,21 @@ private fun backup(context: Context, name: String, bytes: ByteArray) {
         ?: error("No se pudo crear la copia de seguridad; no se guardó nada")
     resolver.openOutputStream(uri)?.use { it.write(bytes) }
         ?: error("No se pudo escribir la copia de seguridad; no se guardó nada")
+}
+
+/** Todos los archivos de la partida en un .zip, para revisar su formato. */
+private fun export(context: Context, slot: Slot): String {
+    val out = ByteArrayOutputStream()
+    ZipOutputStream(out).use { zip ->
+        for (file in IadbManager.list(slot.path).filter { !it.isDir }) {
+            zip.putNextEntry(ZipEntry(file.name))
+            zip.write(IadbManager.readBytes("${slot.path}/${file.name}"))
+            zip.closeEntry()
+        }
+    }
+    val name = "partida_${slot.name}_${stamp()}.zip"
+    backup(context, name, out.toByteArray())
+    return name
 }
 
 private fun stamp() = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
@@ -231,6 +249,12 @@ private fun App(resumes: Int) {
                             else "Guardado. La copia anterior quedó en Descargas/GranjaEdit."
                         }
                     },
+                    onExport = {
+                        run {
+                            val name = withContext(Dispatchers.IO) { export(context, current.slot) }
+                            message = "Copia lista en Descargas/GranjaEdit: $name"
+                        }
+                    },
                     onRestore = { bytes ->
                         run {
                             withContext(Dispatchers.IO) {
@@ -302,7 +326,7 @@ private fun FolderBrowser(onClose: () -> Unit, onPick: (String) -> Unit) {
 }
 
 @Composable
-private fun Editor(loaded: Loaded, busy: Boolean, onBack: () -> Unit, onSave: (Values) -> Unit, onRestore: (ByteArray) -> Unit) {
+private fun Editor(loaded: Loaded, busy: Boolean, onBack: () -> Unit, onSave: (Values) -> Unit, onExport: () -> Unit, onRestore: (ByteArray) -> Unit) {
     val context = LocalContext.current
     var v by remember { mutableStateOf(loaded.values) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -334,6 +358,9 @@ private fun Editor(loaded: Loaded, busy: Boolean, onBack: () -> Unit, onSave: (V
     Button(onClick = { onSave(v) }, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text("Guardar cambios") }
     OutlinedButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
         Text("Restaurar una copia")
+    }
+    OutlinedButton(onClick = onExport, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+        Text("Exportar partida (.zip)")
     }
 }
 
