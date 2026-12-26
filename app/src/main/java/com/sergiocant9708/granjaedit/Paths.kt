@@ -1,7 +1,9 @@
 package com.sergiocant9708.granjaedit
 
-/** Carpetas de partidas. El servicio de iAdb no puede tocar nada fuera de ellas. */
+/** Carpetas de partidas. El servicio de iAdb solo trabaja dentro del almacenamiento del celular. */
 object Paths {
+    const val STORAGE = "/storage/emulated/0"
+
     val ROOTS = listOf(
         "/storage/emulated/0/Android/data/com.chucklefish.stardewvalley/files/Saves",
         "/storage/emulated/0/StardewValley/Saves"
@@ -11,7 +13,7 @@ object Paths {
         val parts = path.split('/').filter { it.isNotEmpty() }
         if (parts.any { it == "." || it == ".." }) return null
         val clean = "/" + parts.joinToString("/")
-        return clean.takeIf { c -> ROOTS.any { c == it || c.startsWith("$it/") } }
+        return clean.takeIf { c -> c == STORAGE || c.startsWith("$STORAGE/") }
     }
 }
 

@@ -11,6 +11,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -56,10 +58,21 @@ class MainActivity : ComponentActivity() {
 private class Slot(val path: String, val name: String)
 private class Loaded(val slot: Slot, val main: ByteArray, val info: ByteArray?, val values: Values)
 
-private fun findSlots(): List<Slot> = Paths.ROOTS.flatMap { root ->
-    runCatching { IadbManager.list(root) }.getOrDefault(emptyList())
-        .filter { it.isDir }.map { Slot("$root/${it.name}", it.name) }
+private fun prefs(context: Context) = context.getSharedPreferences("carpetas", Context.MODE_PRIVATE)
+
+private fun added(context: Context): Set<String> = prefs(context).getStringSet("lista", emptySet()).orEmpty().toSet()
+
+private fun remember(context: Context, folders: Set<String>) {
+    prefs(context).edit().putStringSet("lista", folders).apply()
 }
+
+/** Cada carpeta puede ser una partida o contener varias (como «Saves»). */
+private fun findSlots(folders: Collection<String>): List<Slot> = folders.flatMap { root ->
+    val entries = runCatching { IadbManager.list(root) }.getOrDefault(emptyList())
+    val name = root.substringAfterLast('/')
+    if (entries.any { !it.isDir && it.name == name }) listOf(Slot(root, name))
+    else entries.filter { it.isDir }.map { Slot("$root/${it.name}", it.name) }
+}.distinctBy { it.path }
 
 private fun load(slot: Slot): Loaded {
     val files = IadbManager.list(slot.path).filter { !it.isDir }.map { it.name }
@@ -120,6 +133,12 @@ private fun App(resumes: Int) {
     var message by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     val status = IadbManager.status
+    var folders by remember { mutableStateOf(added(context)) }
+    var browsing by remember { mutableStateOf(false) }
+
+    suspend fun refresh() {
+        slots = withContext(Dispatchers.IO) { findSlots(Paths.ROOTS + folders) }
+    }
 
     fun run(work: suspend () -> Unit) {
         if (busy) return
@@ -136,9 +155,27 @@ private fun App(resumes: Int) {
     }
 
     LaunchedEffect(status, resumes) {
-        if (status == IadbStatus.READY) slots = withContext(Dispatchers.IO) { findSlots() }
+        if (status == IadbStatus.READY) refresh()
     }
     BackHandler(loaded != null) { loaded = null; message = "" }
+
+    if (browsing && status == IadbStatus.READY) {
+        FolderBrowser(
+            onClose = { browsing = false },
+            onPick = { path ->
+                folders = folders + path
+                remember(context, folders)
+                browsing = false
+                run {
+                    refresh()
+                    if (withContext(Dispatchers.IO) { findSlots(listOf(path)) }.isEmpty()) {
+                        message = "Agregué la carpeta, pero no veo partidas dentro."
+                    }
+                }
+            }
+        )
+        return
+    }
 
     Column(
         Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -170,7 +207,16 @@ private fun App(resumes: Int) {
                     onClick = { run { loaded = withContext(Dispatchers.IO) { load(slot) } } },
                     modifier = Modifier.fillMaxWidth()
                 ) { Text(slot.name.substringBeforeLast('_')) }
-                TextButton(onClick = { run { slots = withContext(Dispatchers.IO) { findSlots() } } }) { Text("Actualizar lista") }
+                Button(onClick = { message = ""; browsing = true }, modifier = Modifier.fillMaxWidth()) { Text("Agregar carpeta de partidas") }
+                for (folder in folders) {
+                    Text(folder.removePrefix(Paths.STORAGE + "/"))
+                    TextButton(onClick = {
+                        folders = folders - folder
+                        remember(context, folders)
+                        run { refresh() }
+                    }) { Text("Quitar esta carpeta") }
+                }
+                TextButton(onClick = { run { refresh() } }) { Text("Actualizar lista") }
             }
         } else {
             key(current) {
@@ -203,6 +249,53 @@ private fun App(resumes: Int) {
                         }
                     }
                 )
+            }
+        }
+    }
+}
+
+/** Explorador propio: el selector de Android no deja entrar a Android/data. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun FolderBrowser(onClose: () -> Unit, onPick: (String) -> Unit) {
+    var path by remember { mutableStateOf(Paths.STORAGE) }
+    var names by remember { mutableStateOf(emptyList<String>()) }
+    var error by remember { mutableStateOf("") }
+    var typed by remember { mutableStateOf(Paths.STORAGE) }
+
+    fun up() {
+        if (path == Paths.STORAGE) onClose() else path = path.substringBeforeLast('/')
+    }
+    BackHandler { up() }
+    LaunchedEffect(path) {
+        typed = path
+        names = emptyList()
+        error = ""
+        try {
+            names = withContext(Dispatchers.IO) { IadbManager.list(path) }.filter { it.isDir }.map { it.name }.sorted()
+        } catch (t: Throwable) {
+            error = t.message ?: t.javaClass.simpleName
+        }
+    }
+
+    LazyColumn(Modifier.safeDrawingPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Elegir carpeta", style = MaterialTheme.typography.headlineSmall)
+                OutlinedTextField(typed, { typed = it }, label = { Text("Ruta") }, modifier = Modifier.fillMaxWidth())
+                TextButton(onClick = {
+                    val clean = Paths.normalize(typed.trim())
+                    if (clean == null) error = "La ruta debe empezar por ${Paths.STORAGE}" else path = clean
+                }) { Text("Ir a esta ruta") }
+                Button(onClick = { onPick(path) }, modifier = Modifier.fillMaxWidth()) { Text("Usar esta carpeta") }
+                OutlinedButton(onClick = { up() }, modifier = Modifier.fillMaxWidth()) { Text("Subir un nivel") }
+                TextButton(onClick = onClose) { Text("Cancelar") }
+                if (error.isNotEmpty()) Text(error)
+            }
+        }
+        items(names) { name ->
+            Card(onClick = { path = "$path/$name" }, modifier = Modifier.fillMaxWidth()) {
+                Text(name, Modifier.padding(16.dp))
             }
         }
     }
