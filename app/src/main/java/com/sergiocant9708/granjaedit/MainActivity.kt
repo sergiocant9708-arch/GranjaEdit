@@ -21,6 +21,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -337,7 +338,7 @@ private fun Editor(loaded: Loaded, busy: Boolean, onBack: () -> Unit, onSave: (V
 
     TextButton(onClick = onBack) { Text("Volver a mis partidas") }
     ScrollableTabRow(selectedTabIndex = tab, edgePadding = 0.dp) {
-        listOf("Estado", "Inventario", "Amistades", "Habilidades").forEachIndexed { i, title ->
+        listOf("Estado", "Inventario", "Amistades", "Habilidades", "Apariencia", "Desbloqueos").forEachIndexed { i, title ->
             Tab(selected = tab == i, onClick = { tab = i }, text = { Text(title) })
         }
     }
@@ -352,6 +353,31 @@ private fun Editor(loaded: Loaded, busy: Boolean, onBack: () -> Unit, onSave: (V
         Text("Nivel de 0 a 10. Al subirlo aquí no se eligen las profesiones de nivel 5 y 10.")
         SKILLS.forEachIndexed { i, skill ->
             Field(skill.second, v.levels[i]) { new -> v = v.copy(levels = v.levels.mapIndexed { j, old -> if (i == j) new else old }) }
+        }
+    }
+    4 -> {
+        for ((key, label, range) in LOOKS) v.looks[key]?.let { value ->
+            Field("$label (${range.first} a ${range.last})", value, KeyboardType.Text) { v = v.copy(looks = v.looks + (key to it)) }
+        }
+        for ((key, label) in COLORS) v.colors[key]?.let { hex ->
+            Text("$label: $hex", style = MaterialTheme.typography.titleMedium)
+            Choices(PALETTE, hex) { v = v.copy(colors = v.colors + (key to it)) }
+        }
+    }
+    5 -> {
+        Text("Solo se puede desbloquear; para deshacer, restaura una copia.")
+        Text("Las reparaciones no completan los lotes del centro cívico.")
+        for ((title, list) in listOf("Llaves y objetos" to KEYS, "Reparaciones" to REPAIRS, "Recetas" to RECIPES)) {
+            Text(title, style = MaterialTheme.typography.titleLarge)
+            val pending = list.map { it.first }.filter { it !in loaded.values.unlocked }
+            TextButton(onClick = { v = v.copy(unlocked = v.unlocked + pending) }) { Text("Marcar todo") }
+            for ((id, label) in list) Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(
+                    checked = id in v.unlocked, enabled = id !in loaded.values.unlocked,
+                    onCheckedChange = { on -> v = v.copy(unlocked = if (on) v.unlocked + id else v.unlocked - id) }
+                )
+                Text(label)
+            }
         }
     }
     else -> {

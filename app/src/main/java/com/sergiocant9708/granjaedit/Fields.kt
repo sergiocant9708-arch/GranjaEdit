@@ -11,7 +11,10 @@ data class Values(
     val year: String, val season: String, val day: String, val luck: String, val weather: String,
     val levels: List<String> = emptyList(),
     val hearts: Map<String, String> = emptyMap(),
-    val items: List<Item> = emptyList()
+    val items: List<Item> = emptyList(),
+    val looks: Map<String, String> = emptyMap(),
+    val colors: Map<String, String> = emptyMap(),
+    val unlocked: Set<String> = emptySet()
 )
 
 /** En el orden en que el juego guarda la experiencia. */
@@ -43,7 +46,10 @@ fun readValues(s: SaveFile) = Values(
     weather = s.get("weatherForTomorrow") ?: s.get(WEATHER_DEFAULT).orEmpty(),
     levels = SKILLS.map { s.get("player/${it.first}").orEmpty() },
     hearts = readHearts(s),
-    items = s.items().mapIndexed { i, e -> readItem(i, e) }
+    items = s.items().mapIndexed { i, e -> readItem(i, e) },
+    looks = LOOKS.mapNotNull { look -> s.get("player/${look.first}")?.let { look.first to it } }.toMap(),
+    colors = COLORS.associate { it.first to readColor(s, it.first) }.filterValues { it.isNotEmpty() },
+    unlocked = readUnlocked(s)
 )
 
 fun weatherOptions(current: String) = if (current.toIntOrNull() != null) WEATHER_NUMBERS else WEATHER_NAMES
@@ -77,6 +83,12 @@ fun changes(old: Values, new: Values): Map<String, String> {
         out["luck"] = n.toString()
     }
     if (old.weather != new.weather) out["weather"] = new.weather
+    for ((key, label, range) in LOOKS) {
+        val value = new.looks[key] ?: continue
+        number(old.looks.getValue(key), value, range, label, "look:$key")
+    }
+    for ((key, hex) in new.colors) if (old.colors[key] != hex) out["color:$key"] = hex
+    for (id in new.unlocked - old.unlocked) out["unlock:$id"] = id
     for ((i, level) in new.levels.withIndex()) {
         number(old.levels[i], level, 0..10, SKILLS[i].second, "level:$i")
     }
@@ -99,6 +111,9 @@ fun apply(s: SaveFile, changes: Map<String, String>) {
         require(s.set(path, value) || s.root != "SaveGame") { "Este guardado no tiene el dato «$path»" }
     }
     for ((key, value) in changes) when (key.substringBefore(':')) {
+        "look" -> if (s.root == "SaveGame") must("player/${key.substringAfter(':')}", value)
+        "color" -> if (s.root == "SaveGame") writeColor(s, key.substringAfter(':'), value)
+        "unlock" -> if (s.root == "SaveGame") unlock(s, value)
         "level" -> if (s.root == "SaveGame") {
             val i = key.substringAfter(':').toInt()
             must("player/${SKILLS[i].first}", value)

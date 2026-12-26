@@ -15,6 +15,9 @@ class SaveFile private constructor(private var xml: String, private val compress
     /** Posición de cada casilla del inventario del jugador principal, incluidas las vacías. */
     private val slots = ArrayList<IntRange>()
 
+    /** Dónde termina cada lista del jugador principal (recetas, correo…). */
+    private val lists = HashMap<String, IntRange>()
+
     val root: String get() = index.first
     private var cache: Pair<String, Map<String, Span>>? = null
     private val index: Pair<String, Map<String, Span>>
@@ -30,6 +33,8 @@ class SaveFile private constructor(private var xml: String, private val compress
         val keys = ArrayList<String?>()
         var rootName = ""
         slots.clear()
+        lists.clear()
+        fun playerList() = names.size == 2 && names[1] == "player"
         val begins = ArrayList<Int>()
         val repeated = HashMap<String, Int>()
         fun inventory() = names.size == 3 && names[1] == "player" && names[2] == "items"
@@ -61,6 +66,7 @@ class SaveFile private constructor(private var xml: String, private val compress
                 names.removeAt(last); starts.removeAt(last); hasChild.removeAt(last); keys.removeAt(last)
                 val begin = begins.removeAt(last)
                 if (inventory()) slots.add(begin..close)
+                if (playerList()) lists[xml.substring(open + 2, close).trim()] = open until open
                 continue
             }
             val selfClosed = xml[close - 1] == '/'
@@ -70,6 +76,7 @@ class SaveFile private constructor(private var xml: String, private val compress
             if (names.isEmpty()) rootName = name else hasChild[hasChild.size - 1] = true
             if (selfClosed) {
                 if (inventory()) slots.add(open..close)
+                if (playerList()) lists[name] = open..close
             } else {
                 names.add(name); starts.add(close + 1); hasChild.add(false); keys.add(null); begins.add(open)
             }
@@ -114,6 +121,24 @@ class SaveFile private constructor(private var xml: String, private val compress
         val range = slots[slot]
         xml = xml.substring(0, range.first) + element + xml.substring(range.last + 1)
         cache = null
+    }
+
+    /** Agrega elementos al final de una lista del jugador. */
+    fun append(list: String, content: String): Boolean {
+        index
+        val at = lists[list] ?: return false
+        xml = if (at.isEmpty()) xml.substring(0, at.first) + content + xml.substring(at.first)
+        else xml.substring(0, at.first) + "<$list>$content</$list>" + xml.substring(at.last + 1)
+        cache = null
+        return true
+    }
+
+    /** Textos de una lista de <string> del jugador, como el correo recibido. */
+    fun strings(list: String): Set<String> {
+        val block = Regex("<$list>(.*?)</$list>", RegexOption.DOT_MATCHES_ALL)
+        val player = xml.substringAfter("<player>").substringBefore("</player>")
+        val inside = block.find(player)?.groupValues?.get(1) ?: return emptySet()
+        return Regex("<string>([^<]*)</string>").findAll(inside).map { it.groupValues[1] }.toSet()
     }
 
     fun bytes(): ByteArray {
