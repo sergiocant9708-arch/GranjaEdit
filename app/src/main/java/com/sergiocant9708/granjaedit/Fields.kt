@@ -8,8 +8,27 @@ private const val WEATHER_DEFAULT = "locationWeather/item[Default]/value/Locatio
 
 data class Values(
     val money: String, val health: String, val maxHealth: String, val stamina: String, val maxStamina: String,
-    val year: String, val season: String, val day: String, val luck: String, val weather: String
+    val year: String, val season: String, val day: String, val luck: String, val weather: String,
+    val levels: List<String> = emptyList(),
+    val hearts: Map<String, String> = emptyMap(),
+    val items: List<Item> = emptyList()
 )
+
+/** En el orden en que el juego guarda la experiencia. */
+val SKILLS = listOf(
+    "farmingLevel" to "Agricultura", "fishingLevel" to "Pesca", "foragingLevel" to "Recolección",
+    "miningLevel" to "Minería", "combatLevel" to "Combate"
+)
+private val EXPERIENCE = listOf(0, 100, 380, 770, 1300, 2150, 3300, 4800, 6900, 10000, 15000)
+
+private const val POINTS = "/value/Friendship/Points"
+private const val FRIENDS = "player/friendshipData/item["
+
+private fun readHearts(s: SaveFile): Map<String, String> = s.paths()
+    .filter { it.startsWith(FRIENDS) && it.endsWith("]$POINTS") }
+    .map { it.removePrefix(FRIENDS).removeSuffix("]$POINTS") }
+    .sorted()
+    .associateWith { ((s.get("$FRIENDS$it]$POINTS")?.toIntOrNull() ?: 0) / 250).toString() }
 
 fun readValues(s: SaveFile) = Values(
     money = s.get("player/money").orEmpty(),
@@ -21,7 +40,10 @@ fun readValues(s: SaveFile) = Values(
     season = s.get("currentSeason").orEmpty(),
     day = s.get("dayOfMonth").orEmpty(),
     luck = s.get("dailyLuck").orEmpty(),
-    weather = s.get("weatherForTomorrow") ?: s.get(WEATHER_DEFAULT).orEmpty()
+    weather = s.get("weatherForTomorrow") ?: s.get(WEATHER_DEFAULT).orEmpty(),
+    levels = SKILLS.map { s.get("player/${it.first}").orEmpty() },
+    hearts = readHearts(s),
+    items = s.items().mapIndexed { i, e -> readItem(i, e) }
 )
 
 fun weatherOptions(current: String) = if (current.toIntOrNull() != null) WEATHER_NUMBERS else WEATHER_NAMES
@@ -55,6 +77,17 @@ fun changes(old: Values, new: Values): Map<String, String> {
         out["luck"] = n.toString()
     }
     if (old.weather != new.weather) out["weather"] = new.weather
+    for ((i, level) in new.levels.withIndex()) {
+        number(old.levels[i], level, 0..10, SKILLS[i].second, "level:$i")
+    }
+    for ((name, hearts) in new.hearts) {
+        number(old.hearts.getValue(name), hearts, 0..14, "Corazones de $name", "friend:$name")
+    }
+    for ((before, item) in old.items.zip(new.items)) {
+        if (before == item) continue
+        val stack = whole(item.stack, 1..999, "Cantidad de ${item.name}")
+        out["item:${item.slot}"] = "${item.add ?: ""}|$stack|${item.quality}"
+    }
     return out
 }
 
@@ -65,7 +98,25 @@ fun apply(s: SaveFile, changes: Map<String, String>) {
         // SaveGameInfo es solo un resumen: lo que no tenga, se omite.
         require(s.set(path, value) || s.root != "SaveGame") { "Este guardado no tiene el dato «$path»" }
     }
-    for ((key, value) in changes) when (key) {
+    for ((key, value) in changes) when (key.substringBefore(':')) {
+        "level" -> if (s.root == "SaveGame") {
+            val i = key.substringAfter(':').toInt()
+            must("player/${SKILLS[i].first}", value)
+            must("player/experiencePoints/int#$i", EXPERIENCE[value.toInt()].toString())
+        }
+        "friend" -> if (s.root == "SaveGame") {
+            must("$FRIENDS${key.substringAfter(':')}]$POINTS", (value.toInt() * 250).toString())
+        }
+        "item" -> if (s.root == "SaveGame") {
+            val slot = key.substringAfter(':').toInt()
+            val (id, stack, quality) = value.split('|')
+            val element = s.items()[slot]
+            if (id.isEmpty()) s.setItem(slot, editItem(element, stack, quality))
+            else {
+                require(readItem(slot, element).empty) { "La casilla ${slot + 1} ya no está vacía" }
+                s.setItem(slot, newItem(RESOURCES.first { it.id == id.toInt() }, stack, quality))
+            }
+        }
         "money", "health", "maxHealth", "stamina", "maxStamina" -> must(player + key, value)
         "year" -> {
             if (s.root == "SaveGame") must("year", value)

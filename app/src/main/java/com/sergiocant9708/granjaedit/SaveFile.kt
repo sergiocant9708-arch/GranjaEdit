@@ -12,6 +12,9 @@ class SaveFile private constructor(private var xml: String, private val compress
 
     private class Span(val start: Int, val end: Int)
 
+    /** Posición de cada casilla del inventario del jugador principal, incluidas las vacías. */
+    private val slots = ArrayList<IntRange>()
+
     val root: String get() = index.first
     private var cache: Pair<String, Map<String, Span>>? = null
     private val index: Pair<String, Map<String, Span>>
@@ -26,6 +29,10 @@ class SaveFile private constructor(private var xml: String, private val compress
         // Las entradas de un diccionario comparten nombre; se distinguen por su clave.
         val keys = ArrayList<String?>()
         var rootName = ""
+        slots.clear()
+        val begins = ArrayList<Int>()
+        val repeated = HashMap<String, Int>()
+        fun inventory() = names.size == 3 && names[1] == "player" && names[2] == "items"
         var i = 0
         while (true) {
             val open = xml.indexOf('<', i)
@@ -42,11 +49,18 @@ class SaveFile private constructor(private var xml: String, private val compress
                 if (!hasChild[last]) {
                     val path = path(names, keys)
                     found.putIfAbsent(path, Span(starts[last], open))
+                    if (names[last] == "int") {
+                        val n = repeated.getOrDefault(path, 0)
+                        repeated[path] = n + 1
+                        found["$path#$n"] = Span(starts[last], open)
+                    }
                     if (names[last] == "string" && last >= 2 && names[last - 1] == "key") {
                         keys[last - 2] = xml.substring(starts[last], open)
                     }
                 }
                 names.removeAt(last); starts.removeAt(last); hasChild.removeAt(last); keys.removeAt(last)
+                val begin = begins.removeAt(last)
+                if (inventory()) slots.add(begin..close)
                 continue
             }
             val selfClosed = xml[close - 1] == '/'
@@ -54,8 +68,10 @@ class SaveFile private constructor(private var xml: String, private val compress
             while (n < close && !xml[n].isWhitespace() && xml[n] != '/') n++
             val name = xml.substring(open + 1, n)
             if (names.isEmpty()) rootName = name else hasChild[hasChild.size - 1] = true
-            if (!selfClosed) {
-                names.add(name); starts.add(close + 1); hasChild.add(false); keys.add(null)
+            if (selfClosed) {
+                if (inventory()) slots.add(open..close)
+            } else {
+                names.add(name); starts.add(close + 1); hasChild.add(false); keys.add(null); begins.add(open)
             }
         }
         require(rootName.isNotEmpty() && names.isEmpty()) { "El archivo está incompleto" }
@@ -82,6 +98,22 @@ class SaveFile private constructor(private var xml: String, private val compress
         xml = xml.substring(0, span.start) + value + xml.substring(span.end)
         cache = null
         return true
+    }
+
+    /** Todas las rutas de elementos sin hijos. */
+    fun paths(): Set<String> = index.second.keys
+
+    /** El XML completo de cada casilla del inventario. */
+    fun items(): List<String> {
+        index
+        return slots.map { xml.substring(it.first, it.last + 1) }
+    }
+
+    fun setItem(slot: Int, element: String) {
+        index
+        val range = slots[slot]
+        xml = xml.substring(0, range.first) + element + xml.substring(range.last + 1)
+        cache = null
     }
 
     fun bytes(): ByteArray {

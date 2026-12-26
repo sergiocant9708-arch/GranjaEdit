@@ -333,7 +333,28 @@ private fun Editor(loaded: Loaded, busy: Boolean, onBack: () -> Unit, onSave: (V
         if (uri != null) context.contentResolver.openInputStream(uri)?.use { onRestore(it.readBytes()) }
     }
 
+    var tab by remember { mutableIntStateOf(0) }
+
     TextButton(onClick = onBack) { Text("Volver a mis partidas") }
+    ScrollableTabRow(selectedTabIndex = tab, edgePadding = 0.dp) {
+        listOf("Estado", "Inventario", "Amistades", "Habilidades").forEachIndexed { i, title ->
+            Tab(selected = tab == i, onClick = { tab = i }, text = { Text(title) })
+        }
+    }
+    when (tab) {
+    1 -> Inventory(v.items) { item -> v = v.copy(items = v.items.map { if (it.slot == item.slot) item else it }) }
+    2 -> {
+        if (v.hearts.isEmpty()) Text("Todavía no conoces a nadie en esta partida.")
+        else Text("Solo aparecen quienes ya conociste. Sin ramo, los solteros topan en 8; tu pareja, en 14.")
+        for ((name, hearts) in v.hearts) Field("$name (corazones)", hearts) { v = v.copy(hearts = v.hearts + (name to it)) }
+    }
+    3 -> {
+        Text("Nivel de 0 a 10. Al subirlo aquí no se eligen las profesiones de nivel 5 y 10.")
+        SKILLS.forEachIndexed { i, skill ->
+            Field(skill.second, v.levels[i]) { new -> v = v.copy(levels = v.levels.mapIndexed { j, old -> if (i == j) new else old }) }
+        }
+    }
+    else -> {
     Text("Dinero", style = MaterialTheme.typography.titleLarge)
     Field("Monedas de oro", v.money) { v = v.copy(money = it) }
 
@@ -354,6 +375,8 @@ private fun Editor(loaded: Loaded, busy: Boolean, onBack: () -> Unit, onSave: (V
 
     Text("Suerte de hoy", style = MaterialTheme.typography.titleLarge)
     Field("De -0.1 (pésima) a 0.1 (excelente)", v.luck, KeyboardType.Text) { v = v.copy(luck = it) }
+    }
+    }
 
     Button(onClick = { onSave(v) }, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text("Guardar cambios") }
     OutlinedButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
@@ -361,6 +384,36 @@ private fun Editor(loaded: Loaded, busy: Boolean, onBack: () -> Unit, onSave: (V
     }
     OutlinedButton(onClick = onExport, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
         Text("Exportar partida (.zip)")
+    }
+}
+
+@Composable
+private fun Inventory(items: List<Item>, onChange: (Item) -> Unit) {
+    for (item in items) Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val number = item.slot + 1
+            when {
+                item.empty && item.add == null -> {
+                    var open by remember { mutableStateOf(false) }
+                    TextButton(onClick = { open = true }) { Text("Casilla $number vacía: agregar") }
+                    DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                        for (r in RESOURCES) DropdownMenuItem(text = { Text(r.label) }, onClick = {
+                            open = false
+                            onChange(item.copy(add = r.id, name = r.label, stack = "1"))
+                        })
+                    }
+                }
+                item.stackable || item.add != null -> {
+                    Text("$number. ${item.name}", style = MaterialTheme.typography.titleMedium)
+                    Field("Cantidad (1 a 999)", item.stack) { onChange(item.copy(stack = it)) }
+                    Choices(QUALITIES, item.quality) { onChange(item.copy(quality = it)) }
+                    if (item.add != null) TextButton(onClick = {
+                        onChange(item.copy(add = null, name = "", stack = "1", quality = "0"))
+                    }) { Text("No agregar") }
+                }
+                else -> Text("$number. ${item.name} (no se edita)")
+            }
+        }
     }
 }
 
