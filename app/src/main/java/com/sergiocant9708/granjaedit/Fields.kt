@@ -1,0 +1,89 @@
+package com.sergiocant9708.granjaedit
+
+val SEASONS = listOf("spring" to "Primavera", "summer" to "Verano", "fall" to "Otoño", "winter" to "Invierno")
+
+private val WEATHER_NAMES = listOf("Sun" to "Soleado", "Rain" to "Lluvia", "Wind" to "Viento", "Storm" to "Tormenta", "Snow" to "Nieve")
+private val WEATHER_NUMBERS = listOf("0" to "Soleado", "1" to "Lluvia", "2" to "Viento", "3" to "Tormenta", "5" to "Nieve")
+private const val WEATHER_DEFAULT = "locationWeather/item[Default]/value/LocationWeather/weatherForTomorrow"
+
+data class Values(
+    val money: String, val health: String, val maxHealth: String, val stamina: String, val maxStamina: String,
+    val year: String, val season: String, val day: String, val luck: String, val weather: String
+)
+
+fun readValues(s: SaveFile) = Values(
+    money = s.get("player/money").orEmpty(),
+    health = s.get("player/health").orEmpty(),
+    maxHealth = s.get("player/maxHealth").orEmpty(),
+    stamina = s.get("player/stamina").orEmpty(),
+    maxStamina = s.get("player/maxStamina").orEmpty(),
+    year = s.get("year").orEmpty(),
+    season = s.get("currentSeason").orEmpty(),
+    day = s.get("dayOfMonth").orEmpty(),
+    luck = s.get("dailyLuck").orEmpty(),
+    weather = s.get("weatherForTomorrow") ?: s.get(WEATHER_DEFAULT).orEmpty()
+)
+
+fun weatherOptions(current: String) = if (current.toIntOrNull() != null) WEATHER_NUMBERS else WEATHER_NAMES
+
+private fun whole(text: String, range: IntRange, label: String): String {
+    val n = text.trim().toIntOrNull()
+    require(n != null && n in range) { "$label: escribe un número entre ${range.first} y ${range.last}" }
+    return n.toString()
+}
+
+/** Comprueba los valores modificados. Lanza un error con el motivo si alguno no sirve. */
+fun changes(old: Values, new: Values): Map<String, String> {
+    val out = LinkedHashMap<String, String>()
+    fun number(a: String, b: String, range: IntRange, label: String, key: String) {
+        if (a != b) out[key] = whole(b, range, label)
+    }
+    number(old.money, new.money, 0..99_999_999, "Dinero", "money")
+    number(old.health, new.health, 1..9999, "Salud", "health")
+    number(old.maxHealth, new.maxHealth, 1..9999, "Salud máxima", "maxHealth")
+    number(old.stamina, new.stamina, 1..9999, "Energía", "stamina")
+    number(old.maxStamina, new.maxStamina, 1..9999, "Energía máxima", "maxStamina")
+    number(old.year, new.year, 1..999, "Año", "year")
+    number(old.day, new.day, 1..28, "Día", "day")
+    if (old.season != new.season) {
+        require(SEASONS.any { it.first == new.season }) { "Estación no válida" }
+        out["season"] = new.season
+    }
+    if (old.luck != new.luck) {
+        val n = new.luck.trim().replace(',', '.').toDoubleOrNull()
+        require(n != null && n >= -0.1 && n <= 0.125) { "Suerte: entre -0.1 y 0.125" }
+        out["luck"] = n.toString()
+    }
+    if (old.weather != new.weather) out["weather"] = new.weather
+    return out
+}
+
+/** Aplica los cambios al guardado principal o a SaveGameInfo (el resumen del menú de carga). */
+fun apply(s: SaveFile, changes: Map<String, String>) {
+    val player = if (s.root == "SaveGame") "player/" else ""
+    fun must(path: String, value: String) {
+        // SaveGameInfo es solo un resumen: lo que no tenga, se omite.
+        require(s.set(path, value) || s.root != "SaveGame") { "Este guardado no tiene el dato «$path»" }
+    }
+    for ((key, value) in changes) when (key) {
+        "money", "health", "maxHealth", "stamina", "maxStamina" -> must(player + key, value)
+        "year" -> {
+            if (s.root == "SaveGame") must("year", value)
+            s.set(player + "yearForSaveGame", value)
+        }
+        "day" -> {
+            if (s.root == "SaveGame") must("dayOfMonth", value)
+            s.set(player + "dayOfMonthForSaveGame", value)
+        }
+        "season" -> {
+            if (s.root == "SaveGame") must("currentSeason", value)
+            s.set(player + "seasonForSaveGame", SEASONS.indexOfFirst { it.first == value }.toString())
+        }
+        "luck" -> if (s.root == "SaveGame") must("dailyLuck", value)
+        "weather" -> if (s.root == "SaveGame") {
+            val a = s.set("weatherForTomorrow", value)
+            val b = s.set(WEATHER_DEFAULT, value)
+            require(a || b) { "Este guardado no tiene el clima de mañana" }
+        }
+    }
+}

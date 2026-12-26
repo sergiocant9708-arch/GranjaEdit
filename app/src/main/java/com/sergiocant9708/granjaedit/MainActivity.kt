@@ -1,0 +1,261 @@
+package com.sergiocant9708.granjaedit
+
+import android.content.ContentValues
+import android.content.Context
+import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+class MainActivity : ComponentActivity() {
+    private var resumes by mutableIntStateOf(0)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        IadbManager.start()
+        setContent {
+            MaterialTheme(
+                colorScheme = lightColorScheme(
+                    primary = Color(0xFF3E7C3A), secondaryContainer = Color(0xFFF4D35E),
+                    background = Color(0xFFFBF7EC), surfaceVariant = Color(0xFFF1E6C8)
+                )
+            ) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { App(resumes) }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        IadbManager.evaluate()
+        resumes++
+    }
+}
+
+private class Slot(val path: String, val name: String)
+private class Loaded(val slot: Slot, val main: ByteArray, val info: ByteArray?, val values: Values)
+
+private fun findSlots(): List<Slot> = Paths.ROOTS.flatMap { root ->
+    runCatching { IadbManager.list(root) }.getOrDefault(emptyList())
+        .filter { it.isDir }.map { Slot("$root/${it.name}", it.name) }
+}
+
+private fun load(slot: Slot): Loaded {
+    val files = IadbManager.list(slot.path).filter { !it.isDir }.map { it.name }
+    require(slot.name in files) { "No encontré el archivo principal «${slot.name}»" }
+    val main = IadbManager.readBytes("${slot.path}/${slot.name}")
+    val info = if ("SaveGameInfo" in files) IadbManager.readBytes("${slot.path}/SaveGameInfo") else null
+    return Loaded(slot, main, info, readValues(SaveFile.parse(main)))
+}
+
+/** Copia en Descargas/GranjaEdit: no se borra aunque desinstales la app. */
+private fun backup(context: Context, name: String, bytes: ByteArray) {
+    val resolver = context.contentResolver
+    val data = ContentValues().apply {
+        put(MediaStore.Downloads.DISPLAY_NAME, name)
+        put(MediaStore.Downloads.MIME_TYPE, "application/octet-stream")
+        put(MediaStore.Downloads.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/GranjaEdit")
+    }
+    val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, data)
+        ?: error("No se pudo crear la copia de seguridad; no se guardó nada")
+    resolver.openOutputStream(uri)?.use { it.write(bytes) }
+        ?: error("No se pudo escribir la copia de seguridad; no se guardó nada")
+}
+
+private fun stamp() = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+
+private fun save(context: Context, loaded: Loaded, new: Values): Int {
+    val changed = changes(loaded.values, new)
+    if (changed.isEmpty()) return 0
+    val mainPath = "${loaded.slot.path}/${loaded.slot.name}"
+    val infoPath = "${loaded.slot.path}/SaveGameInfo"
+    check(IadbManager.readBytes(mainPath).contentEquals(loaded.main)) {
+        "La partida cambió mientras la editabas. Cierra el juego y vuelve a abrirla."
+    }
+    // Primero se preparan los dos archivos: si algo falla, no se escribe ninguno.
+    val main = SaveFile.parse(loaded.main).also { apply(it, changed) }.bytes()
+    val info = loaded.info?.let { old -> SaveFile.parse(old).also { apply(it, changed) }.bytes() }
+    val time = stamp()
+    backup(context, "${loaded.slot.name}_$time", loaded.main)
+    loaded.info?.let { backup(context, "SaveGameInfo_${loaded.slot.name}_$time", it) }
+    IadbManager.overwrite(mainPath, main, loaded.main)
+    if (info != null) {
+        try {
+            IadbManager.overwrite(infoPath, info, loaded.info)
+        } catch (t: Throwable) {
+            IadbManager.overwrite(mainPath, loaded.main, null)
+            throw t
+        }
+    }
+    return changed.size
+}
+
+@Composable
+private fun App(resumes: Int) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var slots by remember { mutableStateOf(emptyList<Slot>()) }
+    var loaded by remember { mutableStateOf<Loaded?>(null) }
+    var message by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    val status = IadbManager.status
+
+    fun run(work: suspend () -> Unit) {
+        if (busy) return
+        busy = true
+        message = ""
+        scope.launch {
+            try {
+                work()
+            } catch (t: Throwable) {
+                message = t.message ?: t.javaClass.simpleName
+            }
+            busy = false
+        }
+    }
+
+    LaunchedEffect(status, resumes) {
+        if (status == IadbStatus.READY) slots = withContext(Dispatchers.IO) { findSlots() }
+    }
+    BackHandler(loaded != null) { loaded = null; message = "" }
+
+    Column(
+        Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text("GranjaEdit", style = MaterialTheme.typography.headlineMedium)
+        if (message.isNotEmpty()) Card(Modifier.fillMaxWidth()) { Text(message, Modifier.padding(16.dp)) }
+        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+
+        val current = loaded
+        if (current == null) {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(status.label, style = MaterialTheme.typography.titleMedium)
+                    Text(IadbManager.detail)
+                    if (status != IadbStatus.READY) {
+                        Button(onClick = { IadbManager.requestPermission() }) { Text("Dar permiso") }
+                        OutlinedButton(onClick = {
+                            if (!IadbManager.openIadbApp(context)) message = "iAdb no está instalada en este celular."
+                        }) { Text("Abrir iAdb") }
+                        TextButton(onClick = { IadbManager.evaluate() }) { Text("Reintentar") }
+                    }
+                }
+            }
+            if (status == IadbStatus.READY) {
+                Text("Cierra el juego antes de editar.")
+                if (slots.isEmpty()) Text("No encontré partidas. Juega al menos un día para que se cree el guardado.")
+                for (slot in slots) Button(
+                    onClick = { run { loaded = withContext(Dispatchers.IO) { load(slot) } } },
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text(slot.name.substringBeforeLast('_')) }
+                TextButton(onClick = { run { slots = withContext(Dispatchers.IO) { findSlots() } } }) { Text("Actualizar lista") }
+            }
+        } else {
+            key(current) {
+                Editor(
+                    current, busy,
+                    onBack = { loaded = null; message = "" },
+                    onSave = { new ->
+                        run {
+                            val (count, fresh) = withContext(Dispatchers.IO) { save(context, current, new) to load(current.slot) }
+                            loaded = fresh
+                            message = if (count == 0) "No cambiaste nada."
+                            else "Guardado. La copia anterior quedó en Descargas/GranjaEdit."
+                        }
+                    },
+                    onRestore = { bytes ->
+                        run {
+                            withContext(Dispatchers.IO) {
+                                val copy = SaveFile.parse(bytes)
+                                require(copy.root == "SaveGame") { "Elige la copia del archivo principal, no la de SaveGameInfo." }
+                                val path = "${current.slot.path}/${current.slot.name}"
+                                val now = IadbManager.readBytes(path)
+                                require(copy.get("uniqueIDForThisGame") == SaveFile.parse(now).get("uniqueIDForThisGame")) {
+                                    "Esa copia es de otra partida."
+                                }
+                                backup(context, "${current.slot.name}_${stamp()}", now)
+                                IadbManager.overwrite(path, bytes, now)
+                            }
+                            loaded = withContext(Dispatchers.IO) { load(current.slot) }
+                            message = "Copia restaurada."
+                        }
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun Editor(loaded: Loaded, busy: Boolean, onBack: () -> Unit, onSave: (Values) -> Unit, onRestore: (ByteArray) -> Unit) {
+    val context = LocalContext.current
+    var v by remember { mutableStateOf(loaded.values) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) context.contentResolver.openInputStream(uri)?.use { onRestore(it.readBytes()) }
+    }
+
+    TextButton(onClick = onBack) { Text("Volver a mis partidas") }
+    Text("Dinero", style = MaterialTheme.typography.titleLarge)
+    Field("Monedas de oro", v.money) { v = v.copy(money = it) }
+
+    Text("Salud y energía", style = MaterialTheme.typography.titleLarge)
+    Field("Salud", v.health) { v = v.copy(health = it) }
+    Field("Salud máxima", v.maxHealth) { v = v.copy(maxHealth = it) }
+    Field("Energía", v.stamina) { v = v.copy(stamina = it) }
+    Field("Energía máxima", v.maxStamina) { v = v.copy(maxStamina = it) }
+
+    Text("Fecha", style = MaterialTheme.typography.titleLarge)
+    Text("Cambiar de estación puede dañar los cultivos.")
+    Field("Año", v.year) { v = v.copy(year = it) }
+    Choices(SEASONS, v.season) { v = v.copy(season = it) }
+    Field("Día (1 a 28)", v.day) { v = v.copy(day = it) }
+
+    Text("Clima de mañana", style = MaterialTheme.typography.titleLarge)
+    Choices(weatherOptions(loaded.values.weather), v.weather) { v = v.copy(weather = it) }
+
+    Text("Suerte de hoy", style = MaterialTheme.typography.titleLarge)
+    Field("De -0.1 (pésima) a 0.1 (excelente)", v.luck, KeyboardType.Text) { v = v.copy(luck = it) }
+
+    Button(onClick = { onSave(v) }, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text("Guardar cambios") }
+    OutlinedButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+        Text("Restaurar una copia")
+    }
+}
+
+@Composable
+private fun Field(label: String, value: String, type: KeyboardType = KeyboardType.Number, onChange: (String) -> Unit) {
+    OutlinedTextField(
+        value = value, onValueChange = onChange, label = { Text(label) }, singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = type), modifier = Modifier.fillMaxWidth()
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Choices(options: List<Pair<String, String>>, selected: String, onPick: (String) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for ((value, label) in options) FilterChip(selected = value == selected, onClick = { onPick(value) }, label = { Text(label) })
+    }
+}
