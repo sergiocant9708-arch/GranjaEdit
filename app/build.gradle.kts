@@ -10,8 +10,23 @@ android {
         applicationId = "com.sergiocant9708.granjaedit"
         minSdk = 30
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.5.0"
+        versionCode = 6
+        versionName = "0.5.1"
+    }
+    // La llave viene de los secretos de GitHub; no se guarda en el repositorio.
+    val llave = System.getenv("SIGNING_STORE")
+    if (llave != null) {
+        signingConfigs {
+            create("propia") {
+                storeFile = file(llave)
+                storePassword = System.getenv("SIGNING_PASSWORD")
+                keyAlias = "granja"
+                keyPassword = System.getenv("SIGNING_PASSWORD")
+            }
+        }
+        buildTypes {
+            getByName("debug") { signingConfig = signingConfigs.getByName("propia") }
+        }
     }
     buildFeatures {
         compose = true

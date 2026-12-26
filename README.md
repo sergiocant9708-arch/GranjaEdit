@@ -7,4 +7,4 @@ Dinero, salud, energía, fecha, clima, suerte, inventario, amistades, habilidade
 
 El APK se publica en Releases. Usa `app/libs` (FileContainer/iAdb-api, licencia MIT).
 
-Pendiente: llave de firma fija (no se guarda mientras el repositorio sea público).
+Firma: la llave va en los secretos `SIGNING_KEY` y `SIGNING_PASSWORD`, no en el repositorio.

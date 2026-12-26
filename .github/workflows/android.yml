@@ -21,7 +21,18 @@ jobs:
         with:
           gradle-version: "8.9"
       - name: Build debug APK
-        run: gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk GranjaEdit.apk
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if [ -n "$SIGNING_KEY" ]; then
+            echo "$SIGNING_KEY" | base64 -d > "$RUNNER_TEMP/granja.p12"
+            export SIGNING_STORE="$RUNNER_TEMP/granja.p12"
+          else
+            echo "::warning::Sin secreto SIGNING_KEY: este APK usa una llave temporal"
+          fi
+          gradle assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk GranjaEdit.apk
       - name: Publish APK
         uses: softprops/action-gh-release@v2
         with:
