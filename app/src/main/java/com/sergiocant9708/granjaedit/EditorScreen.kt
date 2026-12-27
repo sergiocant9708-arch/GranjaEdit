@@ -189,7 +189,7 @@ private fun icon(item: Item) = when {
     else -> "📦"
 }
 
-private fun display(item: Item) = item.name
+private fun display(item: Item) = item.label
 
 private fun kindIcon(kind: String) = when (kind) {
     "W" -> "🗡️"; "S" -> "🏹"; "H" -> "🎩"; "B" -> "👢"; "R" -> "💍"; "C" -> "🏭"; else -> "📦"
@@ -231,7 +231,7 @@ private fun Backpack(items: List<Item>, onChange: (Item) -> Unit) {
                 item.empty && item.add == null -> {
                     Text("Agregar a la casilla ${item.slot + 1}", style = MaterialTheme.typography.titleLarge)
                     CatalogPicker { e ->
-                        onChange(item.copy(add = e.key, name = e.name, stack = "1", stackable = e.stackable))
+                        onChange(item.copy(add = e.key, name = e.name, label = e.label, stack = "1", stackable = e.stackable))
                         if (!e.stackable) open = null
                     }
                 }
@@ -247,7 +247,7 @@ private fun Backpack(items: List<Item>, onChange: (Item) -> Unit) {
                     Button(onClick = { open = null }, modifier = Modifier.fillMaxWidth()) { Text("Listo") }
                 }
                 else -> {
-                    Text(item.name, style = MaterialTheme.typography.titleLarge)
+                    Text(item.label, style = MaterialTheme.typography.titleLarge)
                     if (item.add == null) Text("Las herramientas, armas y prendas que ya tienes no se editan.")
                     else {
                         TextButton(onClick = { onChange(item.copy(add = null, name = "")) }) { Text("No agregar") }
@@ -274,13 +274,13 @@ private fun CatalogPicker(onPick: (CatalogItem) -> Unit) {
     }
     val shown = remember(search, section) {
         if (search.isBlank()) Catalog.entries.filter { it.section == section }
-        else Catalog.entries.filter { it.name.contains(search.trim(), ignoreCase = true) }
+        else Catalog.search(search)
     }
     Text("${shown.size} objetos", style = MaterialTheme.typography.bodySmall)
     LazyColumn(Modifier.fillMaxWidth().height(380.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         items(shown) { e ->
             OutlinedButton(onClick = { onPick(e) }, modifier = Modifier.fillMaxWidth()) {
-                Text("${kindIcon(e.kind)}  ${e.name}", Modifier.fillMaxWidth())
+                Text("${kindIcon(e.kind)}  ${e.label}", Modifier.fillMaxWidth())
             }
         }
     }

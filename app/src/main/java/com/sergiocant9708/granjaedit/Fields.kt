@@ -116,7 +116,7 @@ fun changes(old: Values, new: Values): Map<String, String> {
     }
     for ((before, item) in old.items.zip(new.items)) {
         if (before == item) continue
-        val stack = whole(item.stack, 1..999, "Cantidad de ${item.name}")
+        val stack = whole(item.stack, 1..999, "Cantidad de ${item.label}")
         out["item:${item.slot}"] = "${item.add ?: ""}|$stack|${item.quality}"
     }
     return out
