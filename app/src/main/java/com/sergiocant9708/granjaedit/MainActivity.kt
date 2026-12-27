@@ -142,6 +142,12 @@ private fun App(resumes: Int) {
         Column(Modifier.navigationBarsPadding().padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (message.isNotEmpty()) Section("ℹ️", "Aviso") { Text(message) }
+            Section("📦", "Objetos del juego") {
+                Text("Copia las listas de objetos de tu juego para que el editor pueda tenerlos todos.")
+                Button(onClick = {
+                    task { message = withContext(Dispatchers.IO) { GameData.export(context) } }
+                }, modifier = Modifier.fillMaxWidth()) { Text("Exportar datos del juego") }
+            }
             if (status != IadbStatus.READY) {
                 Section("🔌", status.label) {
                     Text(IadbManager.detail)

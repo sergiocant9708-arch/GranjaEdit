@@ -67,7 +67,9 @@ object Repository {
     }
 
     /** Copia en Descargas/GranjaEdit: no se borra aunque desinstales la app. */
-    private fun backup(context: Context, name: String, bytes: ByteArray) {
+    private fun backup(context: Context, name: String, bytes: ByteArray) = toDownloads(context, name, bytes)
+
+    fun toDownloads(context: Context, name: String, bytes: ByteArray) {
         val resolver = context.contentResolver
         val data = ContentValues().apply {
             put(MediaStore.Downloads.DISPLAY_NAME, name)
